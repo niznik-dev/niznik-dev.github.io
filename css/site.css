@@ -7,8 +7,19 @@
   --midnightGreen: #1D96A8;
 }
 
+/* A faint, static starfield: three dot layers at mismatched tile sizes (so the repeat doesn't show) and a
+   dim orange glow in one corner, fixed to the window */
 body {
   background-color: var(--darkGray);
+  background-image:
+    radial-gradient(ellipse at 85% 10%, rgba(255, 103, 31, 0.07), transparent 55%),
+    radial-gradient(1px 1px at 23px 41px, rgba(255, 255, 255, 0.55), transparent 1.5px),
+    radial-gradient(1px 1px at 117px 89px, rgba(255, 255, 255, 0.35), transparent 1.5px),
+    radial-gradient(1.5px 1.5px at 61px 163px, rgba(255, 255, 255, 0.45), transparent 2px),
+    radial-gradient(1px 1px at 201px 17px, rgba(255, 170, 129, 0.45), transparent 1.5px),
+    radial-gradient(1px 1px at 149px 233px, rgba(255, 255, 255, 0.3), transparent 1.5px);
+  background-size: 100% 100%, 173px 173px, 257px 257px, 331px 331px, 239px 239px, 293px 293px;
+  background-attachment: fixed;
   color: var(--prOrange);
   padding: 75px 15px 30px;
 }
@@ -224,7 +235,7 @@ h2 {
   color: var(--lightestPrOrange);
 }
 
-/* Panels share the Projects card look: translucent orange fill, orange border */
+/* Panels share the Projects card look: a light orange fill the starfield shows through, orange border */
 /* The CV's first card lines up with the top of the sidebar; the 1.5rem below is the gap between cards */
 #content-cv > .status-window:first-child {
   margin-top: 0;
@@ -235,7 +246,7 @@ h2 {
   padding: 1.25rem 1.5rem;
   border: 2px solid var(--prOrange);
   border-radius: 0.5rem;
-  background-color: rgba(255, 103, 31, 0.1);
+  background-color: rgba(255, 103, 31, 0.05);
 }
 
 .status-header {
@@ -839,7 +850,7 @@ h2 {
   padding: 0.9rem 1.1rem;
   border: 2px solid rgba(255, 103, 31, 0.5);
   border-radius: 0.5rem;
-  background-color: rgba(255, 103, 31, 0.08);
+  background-color: rgba(255, 103, 31, 0.04);
   transition: border-color 0.2s, transform 0.2s;
 }
 
@@ -1629,7 +1640,7 @@ h2 {
 .project-card {
   display: flex;
   flex-direction: column;
-  background-color: rgba(255, 103, 31, 0.1);
+  background-color: rgba(255, 103, 31, 0.05);
   border: 2px solid var(--prOrange);
   border-radius: 0.5rem;
   padding: 1.5rem 1.5rem 1rem;
