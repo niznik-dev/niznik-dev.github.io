@@ -189,6 +189,11 @@ h2 {
 }
 
 /* Panels share the Projects card look: translucent orange fill, orange border */
+/* The CV's first card lines up with the top of the sidebar; the 1.5rem below is the gap between cards */
+#content-cv > .status-window:first-child {
+  margin-top: 0;
+}
+
 .status-window {
   margin-top: 1.5rem;
   padding: 1.25rem 1.5rem;
