@@ -1290,6 +1290,12 @@ html.over-ship * {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .holo,
+  .holo img,
+  .holo::after {
+    animation: none;
+  }
+
   .drone-text::after {
     animation: none;
   }
@@ -1376,11 +1382,34 @@ html.over-ship * {
     align-items: center;
   }
 
+  /* The drone overlaps the portrait's bottom edge, turtleneck height, and a faint cone of light rises from it
+     through the translucent photo, so it reads as the projector */
+  #content-home .portrait-wrap::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 0;
+    width: 250px;
+    height: 250px;
+    transform: translateX(-50%);
+    background: linear-gradient(to top, rgba(255, 170, 129, 0.35), rgba(255, 143, 90, 0.08) 75%, transparent);
+    clip-path: polygon(0 0, 100% 0, 56% 100%, 44% 100%);
+    pointer-events: none;
+  }
+
+  #content-home .holo {
+    z-index: 1;
+  }
+
   #content-home .drone {
-    position: static;
+    position: relative;
+    top: auto;
+    right: auto;
+    z-index: 2;
     width: 125px;
     height: 125px;
-    margin-top: 1.5rem;
+    margin-top: -35px;
     filter: drop-shadow(0 0 12px var(--prOrange));
     animation-name: drone-bob-big;
   }
@@ -1400,6 +1429,91 @@ html.over-ship * {
 
 @keyframes drone-bob-big {
   50% { transform: translateY(-10px); }
+}
+
+/* Portraits as holograms: mostly true color, translucent, dense scan lines drifting slowly down, an occasional
+   flicker, and a soft emitter glow. Hovering firms the image up. */
+.holo {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  line-height: 0;
+  opacity: 0.7;
+  box-shadow: 0 0 12px rgba(255, 143, 90, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  animation: holo-flicker 6s steps(1) infinite, holo-cut 13s steps(1) infinite;
+  transition: opacity 0.4s;
+}
+
+.holo:hover {
+  opacity: 0.92;
+}
+
+.holo img {
+  filter: saturate(0.7) contrast(1.05) brightness(1.08);
+  transition: filter 0.4s;
+  animation: holo-warp 11s steps(1) infinite;
+}
+
+.holo:hover img {
+  filter: none;
+}
+
+.holo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(rgba(0, 0, 0, 0.45) 0 1px, transparent 1px 3px) 0 0 / 100% 3px;
+  pointer-events: none;
+  animation: holo-scan 0.9s linear infinite;
+}
+
+.holo .status-portrait {
+  border: none;
+}
+
+@keyframes holo-scan {
+  to { background-position: 0 3px; }
+}
+
+/* Signal warp: the image now and then squashes toward one edge or wiggles sideways for a split second */
+@keyframes holo-warp {
+  0%, 100% { transform: none; }
+  18% { transform: none; }
+  18.4% { transform-origin: 50% 0; transform: scaleY(0.86); }
+  18.9% { transform-origin: 50% 0; transform: scaleY(0.93); }
+  19.4% { transform: none; }
+  46% { transform: none; }
+  46.3% { transform: translateX(-4px) skewX(5deg); }
+  46.6% { transform: translateX(3px) skewX(-4deg); }
+  46.9% { transform: translateX(-2px) skewX(2deg); }
+  47.2% { transform: none; }
+  79% { transform: none; }
+  79.4% { transform-origin: 50% 100%; transform: scale(1.04, 0.82); }
+  79.8% { transform-origin: 50% 100%; transform: translateX(2px) scale(1.02, 0.9); }
+  80.3% { transform: none; }
+}
+
+/* Signal dropout: now and then the projection loses its top or bottom edge for a split second */
+@keyframes holo-cut {
+  0%, 100% { clip-path: inset(0); }
+  31% { clip-path: inset(0); }
+  31.6% { clip-path: inset(22% 0 0 0); }
+  32.2% { clip-path: inset(12% 0 0 0); }
+  32.8% { clip-path: inset(0); }
+  72% { clip-path: inset(0); }
+  72.6% { clip-path: inset(0 0 28% 0); }
+  73.6% { clip-path: inset(0); }
+  88% { clip-path: inset(0); }
+  88.4% { clip-path: inset(8% 0 18% 0); }
+  88.9% { clip-path: inset(0); }
+}
+
+@keyframes holo-flicker {
+  88% { opacity: 0.55; transform: translateX(1px); }
+  89% { opacity: 0.7; transform: none; }
+  93% { opacity: 0.62; }
+  94% { opacity: 0.7; }
 }
 
 /* Home: the two "who" lists as cards, plus the latest blog post */
