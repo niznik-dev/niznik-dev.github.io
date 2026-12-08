@@ -94,6 +94,10 @@
             <section class="status-window status-header">
               <div class="portrait-wrap">
                 <img src="img/mattiePhoto250.png" alt="" class="status-portrait" width="112" height="112">
+                <button type="button" class="drone" id="drone" aria-label="Combat drone: ask it for Slurm advice">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="9.5" class="drone-ring"/><circle cx="12" cy="12" r="1.8" class="drone-eye"/></svg>
+                </button>
+                <p class="drone-says" id="drone-says" role="status"></p>
               </div>
               <div class="status-id">
                 <h1>Mattie Niznik, PhD</h1>
@@ -102,7 +106,7 @@
                 <div class="dossier">
                   <details class="dossier-item">
                     <summary><span class="dossier-key">Class</span><span class="dossier-val">Engineer</span></summary>
-                    <p class="dossier-blurb">Tech specialist. Keeps researchers’ jobs running, the clusters honest, and the models on local hardware.</p>
+                    <p class="dossier-blurb">Tech specialist. Keeps researchers’ jobs running, the clusters honest, and the models on local hardware. Never deploys without the drone.</p>
                   </details>
                   <div class="dossier-item"><span class="dossier-key">Assignment</span><span class="dossier-val">Princeton Research Computing · 2023–</span></div>
                   <div class="dossier-item"><span class="dossier-key">Level</span><span class="dossier-val">PhD</span></div>

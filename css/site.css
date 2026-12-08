@@ -592,6 +592,86 @@ h2 {
   font-size: 1.1rem;
 }
 
+/* Combat drone: a small orange hologram that bobs beside the portrait and offers Slurm advice on click */
+.portrait-wrap {
+  position: relative;
+  flex: none;
+}
+
+.drone {
+  position: absolute;
+  top: -14px;
+  right: -16px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 0 5px var(--prOrange));
+  animation: drone-bob 3s ease-in-out infinite;
+}
+
+.drone svg {
+  width: 100%;
+  height: 100%;
+  fill: rgba(255, 143, 90, 0.35);
+  stroke: var(--lightPrOrange);
+  stroke-width: 1.2;
+}
+
+.drone .drone-ring {
+  fill: none;
+  stroke-dasharray: 3 2.5;
+  opacity: 0.8;
+  transform-origin: center;
+  animation: drone-spin 6s linear infinite;
+}
+
+.drone .drone-eye {
+  fill: white;
+  stroke: none;
+}
+
+.drone:hover,
+.drone:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 9px var(--prOrange));
+}
+
+@keyframes drone-bob {
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes drone-spin {
+  to { transform: rotate(360deg); }
+}
+
+#content-cv .drone-says {
+  position: absolute;
+  top: -12px;
+  left: calc(100% + 20px);
+  z-index: 10;
+  width: max-content;
+  max-width: 15rem;
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid rgba(255, 103, 31, 0.5);
+  border-radius: 0.5rem;
+  background: #1a1716;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  color: white;
+  font-size: 0.8rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+#content-cv .drone-says.is-on {
+  opacity: 1;
+  visibility: visible;
+}
+
 .status-portrait {
   flex: none;
   border: 2px solid var(--prOrange);
@@ -894,6 +974,10 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .drone,
+  .drone .drone-ring {
+    animation: none;
+  }
 
   #content-cv .dossier-blurb {
     animation: none;

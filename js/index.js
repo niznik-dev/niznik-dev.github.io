@@ -339,3 +339,25 @@ document.querySelectorAll('.stat').forEach(stat => {
 document.querySelector('#content-cv .status-window:not(.status-header)')
   .addEventListener('mouseleave', () => showTalent(''));
 showTalent('');
+
+// The combat drone answers the questions it hears most. Each click gives the next tip; the bubble fades after a few seconds.
+const DRONE_TIPS = [
+  'Pending on (Priority)? Patience. Pending on (QOSMaxCPUPerUserLimit)? Fewer jobs.',
+  'Check seff <jobid> before asking for more memory.',
+  'Did you module load first? It’s always the module load.',
+  'A shorter --time gets you through the queue faster. Backfill loves you.',
+  'squeue -u $USER. Then breathe.',
+  'Login nodes are for editing, not training.',
+];
+const drone = document.getElementById('drone');
+const droneSays = document.getElementById('drone-says');
+let droneTip = Math.floor(Math.random() * DRONE_TIPS.length);
+let droneTimer = null;
+drone.addEventListener('click', () => {
+  droneSays.textContent = DRONE_TIPS[droneTip];
+  droneTip = (droneTip + 1) % DRONE_TIPS.length;
+  droneSays.classList.add('is-on');
+  beep([[2349, 0.04], [2637, 0.04], [2349, 0.06]]);
+  clearTimeout(droneTimer);
+  droneTimer = setTimeout(() => droneSays.classList.remove('is-on'), 4500);
+});
