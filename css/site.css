@@ -42,10 +42,10 @@ a.action-link:hover {
   color: white;
 }
 
-/* Active tab: a white bar along the bottom of the current nav link */
+/* Active tab: an orange bar along the bottom of the current nav link */
 .nav-item .nav-link[aria-current="page"] {
   font-weight: 600;
-  box-shadow: inset 0 -3px 0 white;
+  box-shadow: inset 0 -3px 0 var(--prOrange);
 }
 
 /* One style for panel titles and one for their subtitles, on every tab */
@@ -74,9 +74,12 @@ a.action-link:hover {
   text-align: center;
 }
 
+/* Dark translucent bar with an orange edge, so the page's orange accents are the loudest thing on screen */
 .navbar {
-  background-color: var(--prOrange) !important;
-  border-bottom: 2px solid white;
+  background-color: rgba(18, 16, 15, 0.9) !important;
+  border-bottom: 2px solid var(--prOrange);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .navbar-brand,
@@ -86,11 +89,17 @@ a.action-link:hover {
 
 .navbar-brand:hover,
 .nav-item .nav-link:hover {
-  color: var(--darkGray);
+  color: var(--lightPrOrange);
 }
 
 .navbar-toggler {
-  background-color: var(--lightestPrOrange);
+  margin-right: 0.75rem;
+  border: 1px solid var(--lightPrOrange);
+  background: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 2px rgba(255, 103, 31, 0.45);
 }
 
 h1 {
@@ -421,20 +430,43 @@ h2 {
   font-style: italic;
 }
 
-.sound-toggle {
-  justify-self: start;
-  padding: 0.1rem 0.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 4px;
-  background: none;
-  color: var(--lightestPrOrange);
-  font-size: 0.75rem;
+/* Navbar tools at the right end: the mute toggle, visible on every tab and on phones */
+.nav-tools {
+  position: relative;
+  display: flex;
+  gap: 0.4rem;
+  order: 2;
+  margin-left: auto;
 }
 
-.sound-toggle:hover,
-.sound-toggle:focus-visible {
-  border-color: white;
-  color: white;
+.nav-tool {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  background: none;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.nav-tool:hover,
+.nav-tool:focus-visible {
+  border-color: var(--lightPrOrange);
+  outline: none;
+}
+
+/* On phones the opened menu drops below, so the tools stay on the top row beside the brand */
+.navbar-collapse {
+  order: 3;
+}
+
+@media (min-width: 768px) {
+  .nav-tools {
+    margin-left: 0.75rem;
+  }
+
+  .navbar-collapse {
+    order: 1;
+  }
 }
 
 .cv-chips {

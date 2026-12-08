@@ -251,7 +251,8 @@ document.querySelectorAll('.stat, details.dossier-item, details.codex-entry').fo
 
 const soundToggle = document.getElementById('sound-toggle');
 function renderSoundToggle() {
-  soundToggle.textContent = soundOn ? '🔊 Menu sounds' : '🔇 Menu sounds';
+  soundToggle.textContent = soundOn ? '🔊' : '🔇';
+  soundToggle.title = soundOn ? 'Menu sounds on' : 'Menu sounds off';
   soundToggle.setAttribute('aria-pressed', String(soundOn));
 }
 soundToggle.addEventListener('click', () => {
@@ -425,4 +426,10 @@ document.querySelectorAll('.drone').forEach((drone, n) => {
   });
   says.addEventListener('keydown', e => { if (e.key === 'Escape') { dismiss(); drone.focus(); } });
   drone.addEventListener('keydown', e => { if (e.key === 'Escape') dismiss(); });
+});
+
+// Cursor ticks for the nav tabs and every chip. Projects re-renders its chips, so listen at the document.
+document.addEventListener('mouseover', e => {
+  const item = e.target.closest('.navbar .nav-link, .project-chip');
+  if (item && !item.contains(e.relatedTarget)) beep(CURSOR);
 });
