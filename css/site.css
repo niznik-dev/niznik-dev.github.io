@@ -1318,17 +1318,41 @@ html.over-ship * {
     margin-left: 0;
   }
 
-  .stat-name {
-    flex-basis: 100%;
-  }
-
-  .stat > summary {
-    flex-wrap: wrap;
-    row-gap: 0.3rem;
-  }
-
   .stat-body {
     padding-left: 0.5rem;
+  }
+}
+
+/* When the stats panel itself is too narrow for one line per stat (the CV column beside the sidebar, or a
+   phone), each row goes to two: cursor, icon, name, and count on top, the 12-block track beneath the name */
+#content-cv .status-window:not(.status-header) {
+  container: stats / inline-size;
+}
+
+@container stats (max-width: 34rem) {
+  .stat > summary {
+    display: grid;
+    grid-template-columns: 1rem 2rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "cursor icon name count"
+      ".      .    track track";
+    row-gap: 0.4rem;
+    column-gap: 0.6rem;
+  }
+
+  .stat > summary::before { grid-area: cursor; }
+  .stat > summary .talent-icon { grid-area: icon; }
+  .stat > summary .stat-name { grid-area: name; }
+  .stat > summary .stat-count { grid-area: count; }
+
+  .stat > summary .pips,
+  .stat > summary .gauge-bar {
+    grid-area: track;
+    justify-self: start;
+  }
+
+  .stat > summary .gauge-bar {
+    width: calc(12 * 14px - 4px);
   }
 }
 
