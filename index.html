@@ -64,7 +64,12 @@
           <div id="content-home" class="col-xl-9 content">
             <div class="row">
               <div class="col-xl-3">
-                <img src="img/mattiePhoto250.png" alt="A photo of Mattie" width="250" height="250">
+                <div class="portrait-wrap">
+                  <img src="img/mattiePhoto250.png" alt="A photo of Mattie" width="250" height="250">
+                  <button type="button" class="drone" data-tips="site" aria-label="Combat drone: ask it for a tip about this site">
+                  </button>
+                  <p class="drone-says"><span class="drone-text" role="status"></span><button type="button" class="drone-close" aria-label="Dismiss">×</button></p>
+                </div>
               </div>
               <div class="col-xl-1"></div>
               <div id="mattieInfo" class="col-xl-8">
@@ -107,10 +112,9 @@
             <section class="status-window status-header">
               <div class="portrait-wrap">
                 <img src="img/mattiePhoto250.png" alt="" class="status-portrait" width="112" height="112">
-                <button type="button" class="drone" id="drone" aria-label="Combat drone: ask it for Slurm advice">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="9.5" class="drone-ring"/><circle cx="12" cy="12" r="1.8" class="drone-eye"/></svg>
+                <button type="button" class="drone" data-tips="slurm" aria-label="Combat drone: ask it for Slurm advice">
                 </button>
-                <p class="drone-says" id="drone-says" role="status"></p>
+                <p class="drone-says"><span class="drone-text" role="status"></span><button type="button" class="drone-close" aria-label="Dismiss">×</button></p>
               </div>
               <div class="status-id">
                 <h1>Mattie Niznik, PhD</h1>

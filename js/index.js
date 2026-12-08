@@ -340,24 +340,85 @@ document.querySelector('#content-cv .status-window:not(.status-header)')
   .addEventListener('mouseleave', () => showTalent(''));
 showTalent('');
 
-// The combat drone answers the questions it hears most. Each click gives the next tip; the bubble fades after a few seconds.
-const DRONE_TIPS = [
-  'Pending on (Priority)? Patience. Pending on (QOSMaxCPUPerUserLimit)? Fewer jobs.',
-  'Check seff <jobid> before asking for more memory.',
-  'Did you module load first? It’s always the module load.',
-  'A shorter --time gets you through the queue faster. Backfill loves you.',
-  'squeue -u $USER. Then breathe.',
-  'Login nodes are for editing, not training.',
-];
-const drone = document.getElementById('drone');
-const droneSays = document.getElementById('drone-says');
-let droneTip = Math.floor(Math.random() * DRONE_TIPS.length);
-let droneTimer = null;
-drone.addEventListener('click', () => {
-  droneSays.textContent = DRONE_TIPS[droneTip];
-  droneTip = (droneTip + 1) % DRONE_TIPS.length;
-  droneSays.classList.add('is-on');
-  beep([[2349, 0.04], [2637, 0.04], [2349, 0.06]]);
-  clearTimeout(droneTimer);
-  droneTimer = setTimeout(() => droneSays.classList.remove('is-on'), 4500);
+// Combat drones: one on the CV answers Slurm questions, one on Home gives tips about the site.
+// Each click gives the next tip from its list; the bubble fades after a few seconds.
+const DRONE_TIPS = {
+  slurm: [
+    'Pending on (Priority)? Patience. Pending on (QOSMaxCPUPerUserLimit)? Fewer jobs.',
+    'Check seff <jobid> before asking for more memory.',
+    'Did you module load first? It’s always the module load.',
+    'A shorter --time gets you through the queue faster. Backfill loves you.',
+    'squeue -u $USER. Then breathe.',
+    'Login nodes are for editing, not training.',
+  ],
+  site: [
+    'The CV tab has sound. You’ve been warned.',
+    'Health and Shields on the CV run on Princeton time.',
+    'Some blocks on the CV have triangles. Point at them.',
+    'Reload Projects and the TV might change.',
+    'My twin on the CV tab answers Slurm questions.',
+  ],
+};
+
+// Drone art, ME3 style. Gradient, pattern, and clip ids get a per-drone suffix so the two drones never share defs.
+function droneArt(n) {
+  const hex = [[24, 11], [35.3, 17.5], [35.3, 30.5], [24, 37], [12.7, 30.5], [12.7, 17.5]];
+  const tri = [[24, 17], [30.1, 27.5], [17.9, 27.5]];
+  const pts = p => p.map(xy => xy.join(',')).join(' ');
+  const spokes = hex.map(([x, y], i) => {
+    const [tx, ty] = tri[Math.floor(i / 2)];
+    return `M${x} ${y}L${tx} ${ty}`;
+  }).join('');
+  return `<svg viewBox="0 0 48 48" aria-hidden="true">
+    <defs>
+      <radialGradient id="drone-core-${n}">
+        <stop offset="0" stop-color="#fff" stop-opacity="0.95"/>
+        <stop offset="0.35" stop-color="#FFAA81" stop-opacity="0.9"/>
+        <stop offset="0.75" stop-color="#FF671F" stop-opacity="0.5"/>
+        <stop offset="1" stop-color="#FF671F" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="drone-scan-${n}" width="4" height="2.4" patternUnits="userSpaceOnUse">
+        <rect width="4" height="0.8" fill="#fff"/>
+      </pattern>
+      <clipPath id="drone-clip-${n}"><circle cx="24" cy="24" r="13"/></clipPath>
+    </defs>
+    <circle class="drone-shield" cx="24" cy="24" r="19"/>
+    <circle cx="24" cy="24" r="14" fill="url(#drone-core-${n})"/>
+    <rect class="drone-scan" x="10" y="10" width="28" height="28" fill="url(#drone-scan-${n})" clip-path="url(#drone-clip-${n})"/>
+    <g class="drone-shell"><polygon points="${pts(hex)}"/><polygon points="${pts(tri)}"/><path d="${spokes}"/></g>
+    <path class="drone-arcs" d="M38 14l4-2-1 4 5-1M10 34l-4 1 2-3-5 0M36 36l3 4 1-3 3 3"/>
+  </svg>`;
+}
+
+document.querySelectorAll('.drone').forEach((drone, n) => {
+  drone.insertAdjacentHTML('afterbegin', droneArt(n));
+  drone.addEventListener('animationend', e => {
+    if (e.animationName === 'drone-zap') drone.classList.remove('is-zapping');
+  });
+  const says = drone.parentElement.querySelector('.drone-says');
+  const text = says.querySelector('.drone-text');
+  const tips = DRONE_TIPS[drone.dataset.tips] || DRONE_TIPS.site;
+  let next = Math.floor(Math.random() * tips.length);
+  let timer = null;
+  const dismiss = () => {
+    clearTimeout(timer);
+    says.classList.remove('is-on');
+  };
+  drone.addEventListener('click', () => {
+    text.textContent = tips[next];
+    next = (next + 1) % tips.length;
+    says.classList.add('is-on');
+    beep([[2349, 0.04], [2637, 0.04], [2349, 0.06]]);
+    drone.classList.remove('is-zapping');
+    void drone.offsetWidth;
+    drone.classList.add('is-zapping');
+    clearTimeout(timer);
+    timer = setTimeout(dismiss, 4500);
+  });
+  says.querySelector('.drone-close').addEventListener('click', () => {
+    dismiss();
+    drone.focus();
+  });
+  says.addEventListener('keydown', e => { if (e.key === 'Escape') { dismiss(); drone.focus(); } });
+  drone.addEventListener('keydown', e => { if (e.key === 'Escape') dismiss(); });
 });

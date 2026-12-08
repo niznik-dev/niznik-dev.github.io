@@ -600,48 +600,75 @@ h2 {
 /* Combat drone: a small orange hologram that bobs beside the portrait and offers Slurm advice on click */
 .portrait-wrap {
   position: relative;
+  display: inline-block;
   flex: none;
 }
 
 .drone {
   position: absolute;
-  top: -14px;
-  right: -16px;
-  width: 30px;
-  height: 30px;
+  top: -26px;
+  right: -30px;
+  width: 60px;
+  height: 60px;
   padding: 0;
   border: none;
   background: none;
   cursor: pointer;
-  filter: drop-shadow(0 0 5px var(--prOrange));
+  filter: drop-shadow(0 0 6px var(--prOrange));
   animation: drone-bob 3s ease-in-out infinite;
 }
 
+/* ME3-style combat drone, drawn by js/index.js: shield layer, faceted shell, glowing core with scan lines,
+   and electric arcs. The whole hologram flickers now and then. */
 .drone svg {
   width: 100%;
   height: 100%;
-  fill: rgba(255, 143, 90, 0.35);
-  stroke: var(--lightPrOrange);
-  stroke-width: 1.2;
+  overflow: visible;
+  animation: drone-flicker 7s steps(1) infinite;
 }
 
-.drone .drone-ring {
-  fill: none;
-  stroke-dasharray: 3 2.5;
-  opacity: 0.8;
+.drone-shield {
+  fill: rgba(255, 103, 31, 0.06);
+  stroke: rgba(255, 143, 90, 0.55);
+  stroke-width: 0.8;
+  stroke-dasharray: 5 2;
   transform-origin: center;
-  animation: drone-spin 6s linear infinite;
+  transform-box: fill-box;
+  animation: drone-pulse 2.4s ease-in-out infinite;
 }
 
-.drone .drone-eye {
-  fill: white;
-  stroke: none;
+.drone-shell {
+  fill: none;
+  stroke: var(--lightestPrOrange);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+  opacity: 0.85;
+  transform-origin: 24px 24px;
+  animation: drone-spin 9s linear infinite;
+}
+
+.drone-scan {
+  opacity: 0.35;
+}
+
+.drone-arcs {
+  fill: none;
+  stroke: white;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: drone-spark 4.3s steps(1) infinite;
+}
+
+.drone.is-zapping .drone-arcs {
+  animation: drone-zap 0.6s steps(2) 1;
 }
 
 .drone:hover,
 .drone:focus-visible {
   outline: none;
-  filter: drop-shadow(0 0 9px var(--prOrange));
+  filter: drop-shadow(0 0 11px var(--prOrange));
 }
 
 @keyframes drone-bob {
@@ -652,8 +679,33 @@ h2 {
   to { transform: rotate(360deg); }
 }
 
-#content-cv .drone-says {
+@keyframes drone-pulse {
+  50% { transform: scale(1.06); opacity: 0.7; }
+}
+
+@keyframes drone-flicker {
+  0%, 100% { opacity: 1; }
+  91% { opacity: 0.55; }
+  92% { opacity: 1; }
+  94% { opacity: 0.7; }
+  95% { opacity: 1; }
+}
+
+@keyframes drone-spark {
+  0%, 100% { opacity: 0; }
+  82% { opacity: 0.9; }
+  85% { opacity: 0; }
+}
+
+@keyframes drone-zap {
+  0% { opacity: 1; }
+  50% { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+.drone-says {
   position: absolute;
+  text-align: left;
   top: -12px;
   left: calc(100% + 20px);
   z-index: 10;
@@ -672,7 +724,32 @@ h2 {
   transition: opacity 0.2s, visibility 0.2s;
 }
 
-#content-cv .drone-says.is-on {
+.drone-says {
+  padding-right: 1.9rem !important;
+}
+
+.drone-close {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.3rem;
+  padding: 0 0.3rem;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--lightestPrOrange);
+  font-size: 1rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.drone-close:hover,
+.drone-close:focus-visible {
+  background: rgba(255, 103, 31, 0.2);
+  color: white;
+  outline: none;
+}
+
+.drone-says.is-on {
   opacity: 1;
   visibility: visible;
 }
@@ -984,7 +1061,11 @@ h2 {
   }
 
   .drone,
-  .drone .drone-ring {
+  .drone svg,
+  .drone-shield,
+  .drone-shell,
+  .drone-arcs,
+  .drone.is-zapping .drone-arcs {
     animation: none;
   }
 
@@ -1007,6 +1088,80 @@ h2 {
   .stat > summary:focus-visible::before {
     animation: none;
   }
+}
+
+/* Narrower Home layout: the drone sits on the portrait's corner at 3x the CV drone (90px) */
+@media (max-width: 1199.98px) {
+  #content-home .drone {
+    top: -24px;
+    right: -52px;
+    width: 90px;
+    height: 90px;
+    filter: drop-shadow(0 0 12px var(--prOrange));
+    animation-name: drone-bob-big;
+  }
+
+  #content-home .drone:hover,
+  #content-home .drone:focus-visible {
+    filter: drop-shadow(0 0 20px var(--prOrange));
+  }
+
+  /* Portrait on top: the tip drops just below the drone and grows rightward, clear of the face */
+  #content-home .drone-says {
+    top: 72px;
+    right: auto;
+    bottom: auto;
+    left: calc(100% - 30px);
+    width: max-content;
+    max-width: 14rem;
+    transform: none;
+    text-align: left;
+  }
+}
+
+/* Phones have no room to the right of the photo, so the tip sits low on the photo instead, below the eyes */
+@media (max-width: 575.98px) {
+  #content-home .drone-says {
+    top: auto;
+    right: -52px;
+    bottom: 10px;
+    left: auto;
+    max-width: 13rem;
+  }
+}
+
+/* Wide Home layout (photo alone in its column): the drone grows to half the portrait and hovers beneath it */
+@media (min-width: 1200px) {
+  #content-home .portrait-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #content-home .drone {
+    position: static;
+    width: 125px;
+    height: 125px;
+    margin-top: 1.5rem;
+    filter: drop-shadow(0 0 12px var(--prOrange));
+    animation-name: drone-bob-big;
+  }
+
+  #content-home .drone:hover,
+  #content-home .drone:focus-visible {
+    filter: drop-shadow(0 0 20px var(--prOrange));
+  }
+
+  #content-home .drone-says {
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+}
+
+@keyframes drone-bob-big {
+  50% { transform: translateY(-10px); }
 }
 
 /* Home: the two "who" lists as cards, plus the latest blog post */
