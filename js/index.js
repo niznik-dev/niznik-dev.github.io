@@ -193,6 +193,71 @@ if (tv.dataset.style === 'gamegear') {
 window.addEventListener('hashchange', route);
 route();
 
+// Menu sounds for the stat rows, synthesized so there are no audio files. Browsers block audio until the
+// visitor has clicked or typed, so nothing is attempted before that (and no AudioContext warnings).
+let audio = null;
+let interacted = false;
+let soundOn = localStorage.getItem('cv-sound') !== 'off';
+['pointerdown', 'keydown'].forEach(type => addEventListener(type, () => { interacted = true; }, {once: true, capture: true}));
+
+let pulse = null;
+
+// A 25% pulse wave, the thinner, buzzier tone of the Game Boy's square channels, built from its Fourier series.
+function pulseWave(ctx, duty = 0.25, harmonics = 64) {
+  const real = new Float32Array(harmonics + 1);
+  const imag = new Float32Array(harmonics + 1);
+  for (let n = 1; n <= harmonics; n++) {
+    real[n] = Math.sin(2 * Math.PI * n * duty) / (n * Math.PI);
+    imag[n] = (1 - Math.cos(2 * Math.PI * n * duty)) / (n * Math.PI);
+  }
+  return ctx.createPeriodicWave(real, imag);
+}
+
+function beep(notes) {
+  if (!soundOn || !interacted) return;
+  audio ||= new AudioContext();
+  pulse ||= pulseWave(audio);
+  if (audio.state === 'suspended') audio.resume();
+  let t = audio.currentTime;
+  for (const [freq, dur] of notes) {
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+    osc.setPeriodicWave(pulse);
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.03, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + dur);
+    t += dur * 0.8;
+  }
+}
+
+// Handheld-era pitches: a quick E7 tick for the cursor, a major second (A6 and B6) to open or close.
+const CURSOR = [[2637, 0.03]];
+const OPEN = [[1760, 0.05], [1976, 0.08]];
+const CLOSE = [[1976, 0.05], [1760, 0.08]];
+
+document.querySelectorAll('.stat, details.dossier-item').forEach(stat => {
+  const summary = stat.querySelector('summary');
+  summary.addEventListener('mouseenter', () => beep(CURSOR));
+  summary.addEventListener('focus', () => beep(CURSOR));
+  stat.addEventListener('toggle', () => beep(stat.open ? OPEN : CLOSE));
+});
+
+const soundToggle = document.getElementById('sound-toggle');
+function renderSoundToggle() {
+  soundToggle.textContent = soundOn ? '🔊 Menu sounds' : '🔇 Menu sounds';
+  soundToggle.setAttribute('aria-pressed', String(soundOn));
+}
+soundToggle.addEventListener('click', () => {
+  soundOn = !soundOn;
+  localStorage.setItem('cv-sound', soundOn ? 'on' : 'off');
+  renderSoundToggle();
+  beep(OPEN);
+});
+renderSoundToggle();
+
 // Each stat row's ranks, oldest first: one lit block per entry, out of 12. `unlock` puts a ▲ on that block,
 // like ME1's ability ranks; a later ▲ with the same name plus "Advanced" is the upgraded tier.
 const TALENT_RANKS = 12;
