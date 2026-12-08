@@ -1,3 +1,45 @@
+/* Saira, self-hosted (SIL Open Font License, fonts/OFL.txt): the whole site's typeface. Latin subset;
+   anything outside it (arrows, symbols) falls back to the system font glyph by glyph. */
+@font-face {
+  font-family: "Saira";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/saira-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Saira";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/saira-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Saira";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/saira-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Saira";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/saira-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Saira";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/saira-latin-400-italic.woff2") format("woff2");
+}
+
 :root {
   --lightestPrOrange: #FFAA81;
   --lightPrOrange: #FF8F5A;
@@ -10,6 +52,7 @@
 /* A faint, static starfield: three dot layers at mismatched tile sizes (so the repeat doesn't show) and a
    dim orange glow in one corner, fixed to the window */
 body {
+  font-family: "Saira", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background-color: var(--darkGray);
   background-image:
     radial-gradient(ellipse at 85% 10%, rgba(255, 103, 31, 0.07), transparent 55%),
