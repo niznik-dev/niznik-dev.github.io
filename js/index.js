@@ -358,6 +358,7 @@ const DRONE_TIPS = {
   ],
   site: [
     'Menus here beep. The speaker up top mutes them.',
+    'The note up top has a soundtrack. Ilos recommended.',
     'Health and Shields on the CV run on Princeton time.',
     'Some blocks on the CV have triangles. Point at them.',
     'Pick a category on Projects. Reload, and the TV might change.',
@@ -447,4 +448,38 @@ document.querySelectorAll('.drone').forEach((drone, n) => {
 document.addEventListener('mouseover', e => {
   const item = e.target.closest('.navbar .nav-link, .project-chip');
   if (item && !item.contains(e.relatedTarget)) beep(CURSOR);
+});
+
+// Recommended listening: Mass Effect tracks, each [title, YouTube URL]. The 🎵 button stays hidden while empty.
+const TRACKS = [
+  ['Vigil (Ilos) · ME1 · 1 hour', 'https://www.youtube.com/watch?v=Q4P-AOiGNb4'],
+  ['Galaxy Map & Scanning · ME2 · 1 hour', 'https://www.youtube.com/watch?v=jqvcqe9KOW0'],
+  ['The Illusive Suite · ME2', 'https://www.youtube.com/watch?v=agfzSFzbiD4'],
+];
+
+const musicToggle = document.getElementById('music-toggle');
+const musicPanel = document.getElementById('music-panel');
+document.getElementById('music-list').replaceChildren(...TRACKS.map(([title, url]) => {
+  const li = document.createElement('li');
+  li.append(Object.assign(document.createElement('a'), {href: url, target: '_blank', rel: 'noopener', textContent: title}));
+  return li;
+}));
+musicToggle.hidden = TRACKS.length === 0;
+
+function setMusicPanel(open) {
+  musicPanel.hidden = !open;
+  musicToggle.setAttribute('aria-expanded', String(open));
+}
+musicToggle.addEventListener('click', () => {
+  setMusicPanel(musicPanel.hidden);
+  beep(musicPanel.hidden ? CLOSE : OPEN);
+});
+document.addEventListener('click', e => {
+  if (!musicPanel.hidden && !e.target.closest('.nav-tools')) setMusicPanel(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !musicPanel.hidden) {
+    setMusicPanel(false);
+    musicToggle.focus();
+  }
 });

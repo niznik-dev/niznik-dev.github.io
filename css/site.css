@@ -441,7 +441,7 @@ h2 {
   font-style: italic;
 }
 
-/* Navbar tools at the right end: the mute toggle, visible on every tab and on phones */
+/* Navbar tools at the right end: music and mute, visible on every tab and on phones */
 .nav-tools {
   position: relative;
   display: flex;
@@ -460,9 +460,36 @@ h2 {
 }
 
 .nav-tool:hover,
-.nav-tool:focus-visible {
+.nav-tool:focus-visible,
+.nav-tool[aria-expanded="true"] {
   border-color: var(--lightPrOrange);
   outline: none;
+}
+
+.music-panel {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  width: min(20rem, 85vw);
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--prOrange);
+  border-radius: 0.5rem;
+  background: rgba(18, 16, 15, 0.96);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  color: var(--lightestPrOrange);
+}
+
+.music-list {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.music-list li + li {
+  margin-top: 0.3rem;
+}
+
+.music-list li::marker {
+  color: var(--prOrange);
 }
 
 /* On phones the opened menu drops below, so the tools stay on the top row beside the brand */

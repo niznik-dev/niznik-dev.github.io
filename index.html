@@ -57,7 +57,13 @@
             </ul>
           </div>
           <div class="nav-tools">
+            <button type="button" class="nav-tool" id="music-toggle" aria-expanded="false" aria-controls="music-panel" title="Recommended listening" hidden>🎵</button>
             <button type="button" class="nav-tool sound-toggle" id="sound-toggle" aria-pressed="true" aria-label="Menu sounds" title="Menu sounds">🔊</button>
+            <div class="music-panel" id="music-panel" hidden>
+              <p class="panel-title">Recommended listening</p>
+              <p class="panel-sub">Mass Effect tracks for background music. Opens YouTube.</p>
+              <ol class="music-list" id="music-list"></ol>
+            </div>
           </div>
         </div>
       </nav>
