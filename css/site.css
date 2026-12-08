@@ -507,6 +507,123 @@ h2 {
   }
 }
 
+/* Background fly-bys: the Normandy or a Reaper drifts across now and then, behind everything */
+.flyby-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+.flyby {
+  position: absolute;
+  left: 0;
+  animation: flyby-cross var(--dur) linear forwards;
+}
+
+.flyby.rtl {
+  animation-name: flyby-cross-rtl;
+}
+
+.flyby.normandy {
+  width: 160px;
+  opacity: 0.22;
+}
+
+.flyby.reaper {
+  width: 240px;
+  opacity: 0.16;
+  transition: opacity 0.25s;
+}
+
+/* Clicking a Reaper: it lights up, sweeps its red beam from the glow between its limbs, and a KLAXON!!! flashes */
+.flyby.reaper.firing {
+  opacity: 0.7;
+}
+
+.reaper-beam {
+  position: absolute;
+  top: 42px;
+  left: 182px;
+  width: 45vw;
+  height: 3px;
+  background: linear-gradient(90deg, #FF3B2F, rgba(255, 59, 47, 0.6) 70%, transparent);
+  box-shadow: 0 0 8px #FF3B2F;
+  transform-origin: 0 50%;
+  animation: reaper-sweep 0.9s ease-in-out forwards;
+}
+
+@keyframes reaper-sweep {
+  0% { opacity: 1; transform: rotate(-14deg) scaleX(0); }
+  15% { transform: rotate(-14deg) scaleX(1); }
+  85% { opacity: 1; transform: rotate(14deg) scaleX(1); }
+  100% { opacity: 0; transform: rotate(14deg) scaleX(1); }
+}
+
+.ship-says {
+  position: fixed;
+  z-index: 2000;
+  pointer-events: none;
+  animation: klaxon-pop 1.6s ease-out forwards;
+}
+
+.ship-says.klaxon {
+  color: #FF3B2F;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 10px #FF3B2F;
+}
+
+/* Shepard's line reads like a dialogue subtitle, with a Paragon-blue glow */
+.ship-says.shepard {
+  color: white;
+  font-size: 1.15rem;
+  font-style: italic;
+  text-shadow: 0 0 8px #3FA3FF, 0 1px 2px #000;
+  animation-duration: 2s;
+}
+
+/* The Normandy, once clicked, punches its engines and leaves (forward in either direction) */
+.flyby.normandy svg {
+  display: block;
+  transition: transform 1.4s cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+
+.flyby.normandy.leaving svg {
+  transform: translateX(130vw);
+}
+
+@keyframes klaxon-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  10% { opacity: 1; transform: scale(1.15); }
+  20% { transform: scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-12px); }
+}
+
+html.over-ship,
+html.over-ship * {
+  cursor: pointer !important;
+}
+
+@keyframes flyby-cross {
+  from { transform: translate(-25vw, 0); }
+  to { transform: translate(110vw, var(--drift)); }
+}
+
+@keyframes flyby-cross-rtl {
+  from { transform: translate(110vw, 0) scaleX(-1); }
+  to { transform: translate(-25vw, var(--drift)) scaleX(-1); }
+}
+
 .cv-chips {
   margin-top: 1.5rem;
 }

@@ -362,6 +362,7 @@ const DRONE_TIPS = {
     'Health and Shields on the CV run on Princeton time.',
     'Some blocks on the CV have triangles. Point at them.',
     'Pick a category on Projects. Reload, and the TV might change.',
+    'Keep an eye on the stars. Not everything out there is friendly.',
     'My twin on the CV tab answers Slurm questions.',
   ],
 };
@@ -483,3 +484,158 @@ document.addEventListener('keydown', e => {
     musicToggle.focus();
   }
 });
+
+// Background fly-bys: a Reaper (two times in three) or the Normandy drifts across behind the page. The first
+// launches 1-2 s after load so it's in view within about 5 s (ships start just off-screen); then every 60-120 s,
+// in either direction. Original silhouettes, not game art. Skipped for reduced motion and hidden tabs.
+const SHIPS = {
+  // Normandy SR-2 (ME2), nose right: long white hull with a small cockpit, twin nose prongs, upper and lower
+  // wing pairs each carrying a full-length engine nacelle, twin tail fins, and the Cerberus-orange stripe
+  normandy: {weight: 1, dur: [22, 30], svg: `<svg viewBox="0 0 180 56">
+    <g fill="#e2dcd6">
+      <path d="M178 27 140 21 120 18 84 17 56 19 38 23 36 31 66 35 124 32z"/>
+      <path d="M146 22 176 20.5 148 24.5zM146 30 172 32.5 148 28.5z"/>
+      <path d="M94 18 64 5 58 7 80 19.5zM94 33 64 47 58 45 80 31.5z"/>
+      <path d="M66 2.5 32 2Q25 4.5 32 7.5L66 8zM66 44.5 32 45Q25 47.5 32 50.5L66 50z"/>
+      <path d="M54 19.5 42 10 38.5 10 46 21zM62 18.5 51 9.5 48 9.5 55 19z" opacity="0.85"/>
+    </g>
+    <path d="M70 26.5H152" stroke="#FF8F5A" stroke-width="1.8"/>
+    <path d="M122 20 132 21" stroke="#2a2522" stroke-width="2.2" stroke-linecap="round"/>
+    <g fill="#9FE3FF"><ellipse cx="29" cy="4.8" rx="3.2" ry="2"/><ellipse cx="29" cy="47.8" rx="3.2" ry="2"/><ellipse cx="36.5" cy="27" rx="2.4" ry="3.2"/></g>
+  </svg>`},
+  // Reaper, Sovereign-class, front right: a cuttlefish more than a crab. Smooth plated mantle with a fin skirt,
+  // a small head, and a bundle of long tapered limbs streaming forward, with the red glow between them.
+  reaper: {weight: 2, dur: [38, 50], svg: `<svg viewBox="0 0 220 80">
+    <path fill="#5c534d" d="M10 40C10 22 60 14 110 18 130 20 140 26 148 31V49C140 54 130 60 110 62 60 66 10 58 10 40z"/>
+    <path fill="none" stroke="#7a716b" stroke-width="2" stroke-linecap="round" d="M22 29Q70 11 140 24M22 51Q70 69 140 56"/>
+    <path fill="none" stroke="#3a3330" stroke-width="1.4" d="M50 23Q56 40 50 58M85 19Q92 40 85 61M118 20Q126 40 118 60"/>
+    <path fill="#544c47" d="M146 30Q160 27 166 35V45Q160 53 146 50z"/>
+    <g fill="#5c534d">
+      <path d="M163 32Q190 22 214 21Q190 27 165 37z"/>
+      <path d="M165 36Q194 31 218 34Q194 36 166 40z"/>
+      <path d="M166 40Q194 43 218 47Q193 46 165 44z"/>
+      <path d="M165 43Q190 52 212 59Q188 55 163 48z"/>
+      <path d="M161 47Q182 60 198 72Q178 64 157 51z"/>
+    </g>
+    <ellipse cx="167" cy="40" rx="4.5" ry="2.2" fill="#FF3B2F"/>
+    <circle cx="167" cy="40" r="7" fill="#FF3B2F" opacity="0.3"/>
+  </svg>`},
+};
+const flybyLayer = document.getElementById('flyby-layer');
+const rand = (lo, hi) => lo + Math.random() * (hi - lo);
+
+function launchFlyby(name) {
+  if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!SHIPS[name]) {
+    const pool = Object.entries(SHIPS).flatMap(([ship, {weight}]) => Array(weight).fill(ship));
+    name = pool[Math.floor(Math.random() * pool.length)];
+  }
+  const ship = SHIPS[name];
+  const el = document.createElement('div');
+  el.className = `flyby ${name}` + (Math.random() < 0.5 ? ' rtl' : '');
+  el.innerHTML = ship.svg;
+  el.style.top = `${rand(12, 80)}vh`;
+  el.style.setProperty('--dur', `${rand(...ship.dur)}s`);
+  el.style.setProperty('--drift', `${rand(-8, 8)}vh`);
+  el.addEventListener('animationend', e => {
+    if (e.target !== el) return;
+    el.remove();
+    if (!flybyLayer.querySelector('.flyby')) document.documentElement.classList.remove('over-ship');
+  });
+  flybyLayer.append(el);
+}
+
+(function scheduleFlyby(first) {
+  setTimeout(() => {
+    launchFlyby();
+    scheduleFlyby(false);
+  }, (first ? rand(1, 2) : rand(60, 120)) * 1000);
+})(true);
+
+// Ships sit behind the page, so clicks are matched by position: a click that lands on a ship and isn't on a
+// real control sets it off. A Reaper sounds its horn and sweeps its beam; the Normandy excuses itself and leaves.
+const NOT_SHIP = 'a, button, summary, input, select, textarea, label';
+
+function shipAt(x, y) {
+  return [...flybyLayer.querySelectorAll('.flyby')].find(el => {
+    const r = el.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  });
+}
+
+function reaperHorn() {
+  if (!soundOn || !interacted) return;
+  audio ||= new AudioContext();
+  const t = audio.currentTime;
+  const gain = audio.createGain();
+  const filter = Object.assign(audio.createBiquadFilter(), {type: 'lowpass'});
+  filter.frequency.value = 420;
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(0.06, t + 0.12);
+  // Hold the note for 1.3 s, then the original bend and fade over 0.6 s
+  const hold = 1.3, end = hold + 0.6;
+  gain.gain.setValueAtTime(0.06, t + hold);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + end);
+  filter.connect(gain).connect(audio.destination);
+  // A (55 Hz) dropped 18 semitones to D♯0, about 19.4 Hz, plus a detuned twin and octaves at D♯1 and D♯2.
+  // The sawtooth's overtones carry it on small speakers.
+  const drop = 2 ** (-18 / 12);
+  for (const freq of [55 * drop, 55.7 * drop, 110.4 * drop, 220.6 * drop]) {
+    const osc = Object.assign(audio.createOscillator(), {type: 'sawtooth'});
+    osc.frequency.setValueAtTime(freq, t);
+    osc.frequency.setValueAtTime(freq, t + hold);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.92, t + end);
+    osc.connect(filter);
+    osc.start(t);
+    osc.stop(t + end);
+  }
+}
+
+function fireReaper(reaper) {
+  if (reaper.classList.contains('firing')) return;
+  reaper.classList.add('firing');
+  const beam = Object.assign(document.createElement('div'), {className: 'reaper-beam'});
+  beam.addEventListener('animationend', () => {
+    beam.remove();
+    reaper.classList.remove('firing');
+  });
+  reaper.append(beam);
+  shipSays(reaper, 'KLAXON!!!', 'klaxon');
+  reaperHorn();
+}
+
+function shipSays(ship, line, style) {
+  const r = ship.getBoundingClientRect();
+  const el = Object.assign(document.createElement('div'), {className: `ship-says ${style}`, textContent: line});
+  el.style.top = `${Math.max(r.top - 30, 60)}px`;
+  el.style.left = `${ship.classList.contains('rtl') ? r.left : r.right - 160}px`;
+  el.addEventListener('animationend', () => el.remove());
+  document.body.append(el);
+}
+
+function normandyLeaves(ship) {
+  if (ship.classList.contains('leaving')) return;
+  shipSays(ship, 'I should go.', 'shepard');
+  setTimeout(() => ship.classList.add('leaving'), 700);
+}
+
+document.addEventListener('click', e => {
+  if (e.target.closest(NOT_SHIP)) return;
+  const ship = shipAt(e.clientX, e.clientY);
+  if (ship?.classList.contains('reaper')) fireReaper(ship);
+  else if (ship?.classList.contains('normandy')) normandyLeaves(ship);
+});
+
+let shipHover = 0;
+document.addEventListener('mousemove', e => {
+  if (shipHover || !flybyLayer.querySelector('.flyby')) return;
+  shipHover = requestAnimationFrame(() => {
+    shipHover = 0;
+    const over = !e.target.closest(NOT_SHIP) && shipAt(e.clientX, e.clientY);
+    document.documentElement.classList.toggle('over-ship', Boolean(over));
+  });
+});
+
+// ?flyby=normandy|reaper launches that ship right away, for previewing.
+const pinnedFlyby = new URLSearchParams(location.search).get('flyby');
+if (SHIPS[pinnedFlyby]) launchFlyby(pinnedFlyby);
