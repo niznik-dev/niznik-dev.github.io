@@ -80,71 +80,258 @@
           </div>
 
           <div id="content-cv" class="col-xl-9 content d-none">
-            <h1>Mattie Niznik</h1>
-            <p class="cv-email">mattie.niznik@princeton.edu</p>
-            <p class="font-note">(<strong>Note:</strong> Some works and degrees still use <em>Matthew J. Niznik</em>)</p>
+            <!-- Talent glyphs, ME1 style: single-color line icons, drawn in currentColor and reused by tiles and chips -->
+            <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+              <defs>
+                <symbol id="ico-positions" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M11 13v2h2v-2"/></symbol>
+                <symbol id="ico-teaching" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="1"/><path d="M12 15v4M8 21l4-2 4 2M7 8h6M7 11h9"/></symbol>
+                <symbol id="ico-education" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></symbol>
+                <symbol id="ico-publications" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></symbol>
+                <symbol id="ico-service" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol>
+                <symbol id="ico-skills" viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2zM19 3v3M17.5 4.5h3"/></symbol>
+              </defs>
+            </svg>
+            <section class="status-window status-header">
+              <div class="portrait-wrap">
+                <img src="img/mattiePhoto250.png" alt="" class="status-portrait" width="112" height="112">
+              </div>
+              <div class="status-id">
+                <h1>Mattie Niznik, PhD</h1>
+                <p class="status-title">Research Software & Programming Analyst</p>
+                <p class="cv-email">niznik@princeton.edu</p>
+                <div class="dossier">
+                  <details class="dossier-item">
+                    <summary><span class="dossier-key">Class</span><span class="dossier-val">Engineer</span></summary>
+                    <p class="dossier-blurb">Tech specialist. Keeps researchers’ jobs running, the clusters honest, and the models on local hardware.</p>
+                  </details>
+                  <div class="dossier-item"><span class="dossier-key">Assignment</span><span class="dossier-val">Princeton Research Computing · 2023–</span></div>
+                  <div class="dossier-item"><span class="dossier-key">Level</span><span class="dossier-val">PhD</span></div>
+                  <details class="dossier-item">
+                    <summary><span class="dossier-key">Origin</span><span class="dossier-val">Spacer</span></summary>
+                    <p class="dossier-blurb">Raised on the move: Miami, New Jersey, Kansas City, Colorado, now Princeton. Never docked anywhere for long.</p>
+                  </details>
+                  <details class="dossier-item">
+                    <summary><span class="dossier-key">Profile</span><span class="dossier-val">Sole Survivor</span></summary>
+                    <p class="dossier-blurb">Still standing. Usually the reason something else is too.<em>“Had to be me. Someone else might have gotten it wrong.”</em></p>
+                  </details>
+                  <details class="dossier-item">
+                    <summary><span class="dossier-key">Base class</span><span class="dossier-val">Matthew J. Niznik</span></summary>
+                    <p class="dossier-blurb">You'll see it on older works and degrees.</p>
+                  </details>
+                </div>
+              </div>
+              <div class="status-gauges">
+                <div class="gauge" aria-hidden="true"><span class="gauge-label">Health</span><span class="gauge-bar health"></span><span class="gauge-num"></span><span class="gauge-trend"></span></div>
+                <div class="gauge" aria-hidden="true"><span class="gauge-label">Shields</span><span class="gauge-bar shields"></span><span class="gauge-num"></span><span class="gauge-trend"></span></div>
+                <p class="status-quote" id="status-quote"></p>
+              </div>
+            </section>
 
-            <h2>Education</h2>
-            <p class="text-start">
-              <span class="fw-bold cv-title">PhD in Atmospheric Science</span><br>
-              Rutgers University, 2010-2015<br>
-              <a href="https://rucore.libraries.rutgers.edu/rutgers-lib/47489/">Dissertation</a>
-            </p>
-            <p class="text-start">
-              <span class="fw-bold cv-title">BS in Computer Science and Meteorology</span><br>
-              University of Miami, 2006-2010
-            </p>
+            <nav class="project-filters cv-chips" aria-label="Jump to a CV section">
+              <a class="project-chip" href="#cv/positions"><svg class="glyph"><use href="#ico-positions"/></svg>Positions</a>
+              <a class="project-chip" href="#cv/teaching"><svg class="glyph"><use href="#ico-teaching"/></svg>Teaching</a>
+              <a class="project-chip" href="#cv/education"><svg class="glyph"><use href="#ico-education"/></svg>Education</a>
+              <a class="project-chip" href="#cv/publications"><svg class="glyph"><use href="#ico-publications"/></svg>Publications</a>
+              <a class="project-chip" href="#cv/service"><svg class="glyph"><use href="#ico-service"/></svg>Service</a>
+              <a class="project-chip" href="#cv/skills"><svg class="glyph"><use href="#ico-skills"/></svg>Skills</a>
+            </nav>
 
-            <h2>Positions</h2>
-            <p class="text-start">
-              <span class="fw-bold cv-title">Research Software & Programming Analyst</span><br>
-              Princeton University, 2023-<br>
-              <span class="cv-desc">▪ Assisting and instructing users in the use of HPC clusters</span>
-            </p>
-            <p class="text-start">
-              <span class="fw-bold cv-title">Business Analyst III</span><br>
-              Colorado Department of Revenue, 2022-2023<br>
-              <span class="cv-desc">▪ Tested and refined requirements for large revenue applications</span>
-            </p>
-            <p class="text-start">
-              <span class="fw-bold cv-title">Research Software Engineer</span><br>
-              Colorado State University, 2020-2022<br>
-              <span class="cv-desc">▪ Supported researchers in a web visualization capacity</span>
-            </p>
-            <p class="text-start">
-              <span class="fw-bold cv-title">Application Programmer</span><br>
-              Stowers Institute of Medical Research, 2017-2020<br>
-              <span class="cv-desc">▪ Designed and maintained a custom LIMS as part of a large team</span>
-            </p>
-            <p class="text-start">
-              <span class="fw-bold cv-title">Application Developer</span><br>
-              Rutgers University, 2016-2017<br>
-              <span class="cv-desc">▪ Modernized and designed new custom web applications</span>
-            </p>
-            <p class="text-start">
-              <span class="fw-bold cv-title">Post Doctoral Associate</span><br>
-              University of Miami, 2015-2016<br>
-              <span class="cv-desc">▪ Built tools for innovative dataset exploration</span>
-            </p>
+            <section class="status-window">
+              <details class="stat" id="cv-positions" data-desc="Six roles since 2015: research software, web development, and business analysis, across universities, a medical research institute, and state government.">
+                <summary><span class="talent-icon" aria-hidden="true"><svg class="glyph"><use href="#ico-positions"/></svg></span><span class="stat-name">Positions held</span><span class="pips" style="--n: 6"></span><span class="stat-count">6</span></summary>
+                <div class="stat-body">
+                  <article class="cv-entry">
+                    <h3 class="cv-title">Research Software & Programming Analyst</h3>
+                    <p class="cv-meta"><span class="cv-org">Princeton University</span><span class="cv-dates">2023–</span></p>
+                    <ul class="cv-desc">
+                      <li>Help researchers get the most out of Princeton's HPC clusters through help sessions, workshops, and tickets</li>
+                      <li>Now building interactive explainers for researchers (see <a href="#projects">Projects</a>) and putting local and cluster LLM inference through its paces</li>
+                    </ul>
+                    <h4 class="cv-spells-head">Loan spells</h4>
+                    <div class="loan-spell" style="--spell: #E87826">
+                      <img src="img/cruijff_kit_logo.png" alt="" class="spell-icon" width="40" height="40">
+                      <div>
+                        <p class="spell-head"><a href="https://www.princeton.edu/~mjs3/">Matthew Salganik</a><span class="cv-dates">Sep 2024 – Aug 2026 · 50% effort</span></p>
+                        <p class="spell-body">Research software engineer for an interdisciplinary team studying predictability in social systems; built <a href="https://github.com/niznik-dev/cruijff_kit">cruijff_kit</a>, a toolkit for fine-tuning and evaluating LLMs on HPC clusters</p>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="cv-entry">
+                    <h3 class="cv-title">Business Analyst III</h3>
+                    <p class="cv-meta"><span class="cv-org">Colorado Department of Revenue</span><span class="cv-dates">2022–2023</span></p>
+                    <ul class="cv-desc">
+                      <li>Tested and refined requirements for API additions to large revenue applications</li>
+                    </ul>
+                  </article>
+                  <article class="cv-entry">
+                    <h3 class="cv-title">Research Software Engineer</h3>
+                    <p class="cv-meta"><span class="cv-org">Colorado State University (CIRA)</span><span class="cv-dates">2020–2022</span></p>
+                    <ul class="cv-desc">
+                      <li>Rebuilt the <a href="https://www.cloudsat.cira.colostate.edu/">CloudSat Data Processing Center</a> website on a Python/PostgreSQL backend over a terabyte-scale data warehouse</li>
+                      <li>Created <a href="https://aviation.cira.colostate.edu/">CIRA Aviation</a> for custom cross-sections across Alaska</li>
+                      <li>Feature and design work on <a href="https://rammb-slider.cira.colostate.edu/">RAMMB SLIDER</a> and <a href="https://rammb-data.cira.colostate.edu/tc_realtime/">TC Realtime</a></li>
+                    </ul>
+                  </article>
+                  <article class="cv-entry">
+                    <h3 class="cv-title">Application Programmer</h3>
+                    <p class="cv-meta"><span class="cv-org">Stowers Institute for Medical Research</span><span class="cv-dates">2017–2020</span></p>
+                    <ul class="cv-desc">
+                      <li>Designed and maintained a custom LIMS as part of a large team</li>
+                    </ul>
+                  </article>
+                  <article class="cv-entry">
+                    <h3 class="cv-title">Application Developer</h3>
+                    <p class="cv-meta"><span class="cv-org">Rutgers University</span><span class="cv-dates">2016–2017</span></p>
+                    <ul class="cv-desc">
+                      <li>Modernized and designed new custom intranet web applications</li>
+                    </ul>
+                  </article>
+                  <article class="cv-entry">
+                    <h3 class="cv-title">Postdoctoral Associate</h3>
+                    <p class="cv-meta"><span class="cv-org">University of Miami</span><span class="cv-dates">2015–2016</span></p>
+                    <ul class="cv-desc">
+                      <li>Turned terabytes of raw climate model output into a format built for easy loading and analysis</li>
+                      <li>Designed and built <a href="https://github.com/importmattie/ClickHist">ClickHist</a>, an open-source, modular data analysis and visualization tool</li>
+                    </ul>
+                  </article>
+                </div>
+              </details>
 
-            <h2>Publications</h2>
-            <p class="text-start cv-pubs">
-              ▪ Noh, Y.-J., Haynes, J.M., Miller, S.D., Seaman, C.J., Heidinger, A.K., Weinrich, J., Kulie, M.S., Niznik, M., and Daub, B.J., 2022:
-              A Framework for Satellite-Based 3D Cloud Data: An Overview of the VIIRS Cloud Base Height Retrieval and User Engagement for Aviation Applications.
-              Remote Sensing, 14, 5524, doi: <a href="https://doi.org/10.3390/rs14215524">10.3390/rs14215524</a>.<br><br>
-              ▪ Lintner, B. R., B. Langenbrunner, J. D. Neelin, B. T. Anderson, M. Niznik, G. Li, and S.-P. Xie, 2016:
-              Characterizing CMIP5 model spread in simulated rainfall in the Pacific Intertropical Convergence and South Pacific Convergence Zones.
-              Journal of Geophysical Research, Atmospheres, 121, 11590–11607, doi: <a href="https://doi.org/10.1002/2016JD025284">10.1002/2016JD025284</a>.<br><br>
-              ▪ Niznik, M., B. R. Lintner, A. J. Matthews, and M. J. Widlansky, 2015:
-              The Role of Tropical–Extratropical Interaction and Synoptic Variability in Maintaining the South Pacific Convergence Zone in CMIP5 Models.
-              Journal of Climate, 28, 3353–3374, doi: <a href="https://doi.org/10.1175/JCLI-D-14-00527.1">10.1175/JCLI-D-14-00527.1</a>.<br><br>
-              ▪ Niznik, M. and B. R. Lintner, 2013:
-              Circulation, moisture, and precipitation relationships along the South Pacific Convergence Zone in reanalyses and CMIP5 models.
-              Journal of Climate, 26, 10174–10192, doi: <a href="https://doi.org/10.1175/JCLI-D-13-00263.1">10.1175/JCLI-D-13-00263.1</a>.<br><br>
-              ▪ Lintner, B. R., M. Biasutti, N. S. Diffenbaugh, J.-E. Lee, M. Niznik, and K. L. Findell, 2012:
-              Amplification of wet and dry month occurrence over tropical land regions in response to global warming.
-              Journal of Geophysical Research, 117, D11106, doi: <a href="https://doi.org/10.1029/2012JD017499">10.1029/2012JD017499</a>.
-            </p>
+              <details class="stat" id="cv-teaching" data-desc="Twelve courses and workshops since 2023, from Git and cluster onboarding to parallel Python and AI agents. Next rank: Clear Skies, No Clouds (Jan 2027).">
+                <summary><span class="talent-icon" aria-hidden="true"><svg class="glyph"><use href="#ico-teaching"/></svg></span><span class="stat-name">Courses & workshops taught</span><span class="pips" style="--n: 12"></span><span class="stat-count">12</span></summary>
+                <div class="stat-body">
+                  <article class="cv-entry">
+                    <h3 class="cv-title">Introduction to Version Control with Git and GitHub</h3>
+                    <p class="cv-meta"><span class="cv-org">Princeton Research Computing</span><span class="cv-dates">2024–</span></p>
+                    <ul class="cv-desc course-list">
+                      <li class="upcoming"><a href="https://my.princeton.edu/w/_/_/events/cHJpbmNldG9uOkV2ZW50OjE5ODY3OTU=" class="course-icon slides-link" title="Event page and registration" aria-label="Event page and registration">🔜</a><span><strong>Coming Jan 11, 2027:</strong> the next run, with refreshed slides</span></li>
+                      <li><a href="https://github.com/niznik-dev/2025-06-git-github" class="course-icon slides-link" title="Slides (Jun 2025)" aria-label="Slides, June 2025">📜</a><span>Hands-on workshop each January (2024–2026) and at the Software Engineering Summer School (2024, 2025)</span></li>
+                    </ul>
+                  </article>
+                  <article class="cv-entry">
+                    <h3 class="cv-title">LLMs and AI Agents for Research</h3>
+                    <p class="cv-meta"><span class="cv-org">Princeton Research Computing</span><span class="cv-dates">2025–</span></p>
+                    <ul class="cv-desc course-list">
+                      <li class="upcoming"><a href="https://my.princeton.edu/w/_/_/events/cHJpbmNldG9uOkV2ZW50OjE5ODY4MTk=" class="course-icon slides-link" title="Event page and registration" aria-label="Event page and registration">🔜</a><span><strong>Coming Jan 21, 2027:</strong> Clear Skies, No Clouds: Running LLMs on Machines You Already Own</span></li>
+                      <li><a href="https://docs.google.com/presentation/d/1nFtLVU65BzB5lFb2Ehzd1fh-Vxcg-hncGV4LCKwNwJE/edit" class="course-icon slides-link" title="Slides" aria-label="Slides">📜</a><span>Not-So-Secret Agents: AI Agents for Slurm, File Ops, and the HPC Tasks You Never Learned (Fall 2026)</span></li>
+                      <li><a href="https://researchcomputing.princeton.edu/document/6336" class="course-icon slides-link" data-faded="Fall 2025" aria-label="Slides (Fall 2025), now out of date">📜</a><span>Good Vibrations: Vibe Coding (with LLMs) Done Right (Fall 2025)</span></li>
+                    </ul>
+                  </article>
+                  <article class="cv-entry">
+                    <h3 class="cv-title">Fall Break Parallel Programming & GPU Bootcamp</h3>
+                    <p class="cv-meta"><span class="cv-org">Princeton Research Computing</span><span class="cv-dates">2023–2026</span></p>
+                    <ul class="cv-desc course-list">
+                      <li><a href="https://github.com/PrincetonUniversity/hpc_beginning_workshop/tree/main/python_in_parallel" class="course-icon slides-link" title="Workshop code" aria-label="Workshop code">💾</a><span>Parallel Python: Slurm job arrays, multiprocessing, and NumPy's built-in parallelism</span></li>
+                      <li><a href="https://github.com/PrincetonUniversity/hpc_beginning_workshop/tree/main/mpi4py" class="course-icon slides-link" title="Workshop code" aria-label="Workshop code">💾</a><span>MPI for Python (2023, 2024)</span></li>
+                    </ul>
+                  </article>
+                  <article class="cv-entry">
+                    <h3 class="cv-title">Using the Research Computing Clusters</h3>
+                    <p class="cv-meta"><span class="cv-org">Princeton Research Computing</span><span class="cv-dates">2023–</span></p>
+                    <ul class="cv-desc course-list">
+                      <li><span class="course-icon no-slides" title="No slides posted" aria-hidden="true">🎙️</span><span>Connecting Visual Studio Code to the Research Computing Clusters (Fall 2024 – Spring 2026)</span></li>
+                      <li><span class="course-icon no-slides" title="No slides posted" aria-hidden="true">🎙️</span><span>From Console to Clusters: Mastering Slurm, Data Strategies, and HPC at Princeton (Spring 2024; first taught Fall 2023 as Getting Started with the Research Computing Clusters)</span></li>
+                      <li><span class="course-icon no-slides" title="No slides posted" aria-hidden="true">🎙️</span><span>Introduction to the Linux Command Line (Fall 2023)</span></li>
+                      <li><span class="course-icon no-slides" title="No slides posted" aria-hidden="true">🎙️</span><span>Guest lecture, ORFE 498: Introduction to the Clusters (Fall 2023–2026)</span></li>
+                    </ul>
+                  </article>
+                  <article class="cv-entry">
+                    <h3 class="cv-title">HPC for the Social Sciences and Humanities</h3>
+                    <p class="cv-meta"><span class="cv-org">Princeton Research Computing</span><span class="cv-dates">2023–2024</span></p>
+                    <ul class="cv-desc course-list">
+                      <li><span class="course-icon no-slides" title="No slides posted" aria-hidden="true">🎙️</span><span>Big Data, Easy Access: Exploring Princeton's Clusters for the Social Sciences and Humanities (Spring 2024)</span></li>
+                      <li><span class="course-icon no-slides" title="No slides posted" aria-hidden="true">🎙️</span><span>Options for Processing Big Data for the Social Sciences and Humanities (Fall 2023)</span></li>
+                    </ul>
+                  </article>
+                  <article class="cv-entry">
+                    <h3 class="cv-title">Python Quick-Strike Learning Cohort</h3>
+                    <p class="cv-meta"><span class="cv-org">GradFUTURES, Princeton University</span><span class="cv-dates">Fall 2024</span></p>
+                    <ul class="cv-desc course-list">
+                      <li><span class="course-icon" title="Eight-week learning cohort" aria-hidden="true">🧑🏼‍🏫</span><span>Eight-week cohort taking graduate students from Python basics to a capstone project in their own field</span></li>
+                    </ul>
+                  </article>
+                </div>
+              </details>
+
+              <details class="stat" id="cv-education" data-desc="PhD and MS in Atmospheric Science from Rutgers; BS in Computer Science and Meteorology from Miami.">
+                <summary><span class="talent-icon" aria-hidden="true"><svg class="glyph"><use href="#ico-education"/></svg></span><span class="stat-name">Degrees</span><span class="pips" style="--n: 3"></span><span class="stat-count">3</span></summary>
+                <div class="stat-body">
+                  <article class="cv-entry">
+                    <h3 class="cv-title">PhD in Atmospheric Science</h3>
+                    <p class="cv-meta"><span class="cv-org">Rutgers University</span><span class="cv-dates">2015</span></p>
+                    <ul class="cv-desc">
+                      <li><a href="https://rucore.libraries.rutgers.edu/rutgers-lib/47489/">Dissertation</a>: Synoptic Timescale Variability and Tropical–Extratropical Interaction along the South Pacific Convergence Zone in Climate Model Simulations</li>
+                    </ul>
+                  </article>
+                  <article class="cv-entry">
+                    <h3 class="cv-title">MS in Atmospheric Science</h3>
+                    <p class="cv-meta"><span class="cv-org">Rutgers University</span><span class="cv-dates">2013</span></p>
+                  </article>
+                  <article class="cv-entry">
+                    <h3 class="cv-title">BS in Computer Science and Meteorology</h3>
+                    <p class="cv-meta"><span class="cv-org">University of Miami</span><span class="cv-dates">2010</span></p>
+                  </article>
+                </div>
+              </details>
+
+              <details class="stat" id="cv-publications" data-desc="Five peer-reviewed papers on climate models and satellite data, plus a 2025 post on benchmarking LLM fine-tuning across HPC systems.">
+                <summary><span class="talent-icon" aria-hidden="true"><svg class="glyph"><use href="#ico-publications"/></svg></span><span class="stat-name">Publications</span><span class="pips" style="--n: 6"></span><span class="stat-count">6</span></summary>
+                <div class="stat-body cv-pubs">
+                  <h3 class="cv-subhead">Papers</h3>
+                  <ul class="cv-desc">
+                    <li>Noh, Y.-J., Haynes, J.M., Miller, S.D., Seaman, C.J., Heidinger, A.K., Weinrich, J., Kulie, M.S., Niznik, M., and Daub, B.J., 2022: A Framework for Satellite-Based 3D Cloud Data: An Overview of the VIIRS Cloud Base Height Retrieval and User Engagement for Aviation Applications. <em>Remote Sensing</em>, 14, 5524, doi: <a href="https://doi.org/10.3390/rs14215524">10.3390/rs14215524</a>.</li>
+                    <li>Lintner, B. R., B. Langenbrunner, J. D. Neelin, B. T. Anderson, M. Niznik, G. Li, and S.-P. Xie, 2016: Characterizing CMIP5 model spread in simulated rainfall in the Pacific Intertropical Convergence and South Pacific Convergence Zones. <em>Journal of Geophysical Research: Atmospheres</em>, 121, 11590–11607, doi: <a href="https://doi.org/10.1002/2016JD025284">10.1002/2016JD025284</a>.</li>
+                    <li>Niznik, M., B. R. Lintner, A. J. Matthews, and M. J. Widlansky, 2015: The Role of Tropical–Extratropical Interaction and Synoptic Variability in Maintaining the South Pacific Convergence Zone in CMIP5 Models. <em>Journal of Climate</em>, 28, 3353–3374, doi: <a href="https://doi.org/10.1175/JCLI-D-14-00527.1">10.1175/JCLI-D-14-00527.1</a>.</li>
+                    <li>Niznik, M. and B. R. Lintner, 2013: Circulation, moisture, and precipitation relationships along the South Pacific Convergence Zone in reanalyses and CMIP5 models. <em>Journal of Climate</em>, 26, 10174–10192, doi: <a href="https://doi.org/10.1175/JCLI-D-13-00263.1">10.1175/JCLI-D-13-00263.1</a>.</li>
+                    <li>Lintner, B. R., M. Biasutti, N. S. Diffenbaugh, J.-E. Lee, M. Niznik, and K. L. Findell, 2012: Amplification of wet and dry month occurrence over tropical land regions in response to global warming. <em>Journal of Geophysical Research</em>, 117, D11106, doi: <a href="https://doi.org/10.1029/2012JD017499">10.1029/2012JD017499</a>.</li>
+                  </ul>
+                  <h3 class="cv-subhead">Other writing</h3>
+                  <ul class="cv-desc">
+                    <li>Hafner, F., Niznik, M., Lüken, M., Maranca, A., and Salganik, M. J., 2025: <a href="https://blog.esciencecenter.nl/benchmarking-llm-fine-tuning-on-different-hpc-systems-0ed7efcac646">Benchmarking LLM Fine-Tuning on Different HPC Systems</a>. <em>Netherlands eScience Center Blog</em>.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="stat" id="cv-service" data-desc="Paper reviewer for PEARC and judge at Princeton Research Day.">
+                <summary><span class="talent-icon" aria-hidden="true"><svg class="glyph"><use href="#ico-service"/></svg></span><span class="stat-name">Service</span><span class="pips" style="--n: 2"></span><span class="stat-count">2</span></summary>
+                <div class="stat-body">
+                  <ul class="cv-desc">
+                    <li>Reviewer, PEARC papers (2024, 2025)</li>
+                    <li>Judge, Princeton Research Day (2023, 2024)</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="stat" id="cv-skills" data-desc="LLM inference, local models, and agentic coding up front; Python underneath, with HPC, web, and database work alongside.">
+                <summary><span class="talent-icon" aria-hidden="true"><svg class="glyph"><use href="#ico-skills"/></svg></span><span class="stat-name">Skills</span><span class="gauge-bar skill" aria-hidden="true" title="Any sufficiently advanced LLM skill is indistinguishable from magic."></span></summary>
+                <div class="stat-body">
+                  <h3 class="cv-subhead">Active loadout</h3>
+                  <div class="skill-tags">
+                    <span class="project-tag">LLM inference: llama.cpp, MLX, Hugging Face Transformers</span>
+                    <span class="project-tag">Local models: Qwen (<a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF">4-35B-A3B</a>), Gemma (<a href="https://huggingface.co/unsloth/gemma-4-12b-it-GGUF">4-12B</a>), Nemotron (<a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF">Bolt-74B-A9B</a>)</span>
+                    <span class="project-tag">Agentic coding: Claude Code (preferred), Codex, Antigravity</span>
+                    <span class="project-tag">Agent workspaces: Cherry Studio, with custom agents on local models</span>
+                    <span class="project-tag">Python: NumPy/SciPy, scikit-learn, matplotlib</span>
+                    <span class="project-tag">HPC: Slurm, Apptainer, Docker</span>
+                    <span class="project-tag">Bash</span>
+                    <span class="project-tag">Git &amp; GitHub</span>
+                    <span class="project-tag">JavaScript (vanilla)</span>
+                    <span class="project-tag">HTML5 &amp; CSS</span>
+                  </div>
+                  <h3 class="cv-subhead">Previous loadouts</h3>
+                  <div class="skill-tags skill-tags-past">
+                    <span class="project-tag">Python: PyTorch, torchtune, mpi4py, Django</span>
+                    <span class="project-tag">JavaScript frameworks: Leaflet.js, Vue.js</span>
+                    <span class="project-tag">GitLab</span>
+                    <span class="project-tag">SQL: MySQL, PostgreSQL</span>
+                    <span class="project-tag">Java</span>
+                    <span class="project-tag">PHP: Laravel, Symfony</span>
+                  </div>
+                </div>
+              </details>
+              <div class="talent-desc" id="talent-desc">Point at a stat or one of its blocks; select a stat to open the details.</div>
+              <p class="talent-points">Talent points available: <span>0</span></p>
+            </section>
           </div>
 
           <div id="content-projects" class="col-xl-9 content d-none">

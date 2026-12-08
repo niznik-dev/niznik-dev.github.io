@@ -70,7 +70,113 @@ function route() {
     document.getElementById('content-' + s).classList.toggle('d-none', s !== target)
   );
   if (target === 'projects') renderProjects(sub); else stopSnow();
+  if (target === 'cv' && sub) openCvSection(sub);
 }
+
+// #cv/<section> opens that stat row and scrolls to it, so CV sections can be linked directly.
+function openCvSection(name) {
+  const stat = document.getElementById('cv-' + name);
+  if (!stat) return;
+  stat.open = true;
+  stat.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+}
+
+// Health and Shields follow Mattie's day in Princeton time, not the visitor's. Each curve is [hour, percent] keys
+// over one day starting at the 9 AM wake-up (hours past 24 are after midnight), eased between keys.
+// Health is full at wake and drains until bed at 1 AM, but never below 40%; sleep refills it. Shields are
+// empty at wake (no coffee yet), recharge to a mid-afternoon peak, and are gone again by morning.
+// Both read out of 500, the base Health and Shields of an ME3 multiplayer Human Engineer.
+const GAUGE_MAX = 500;
+const GAUGE_CURVES = {
+  health: [[9, 100], [25, 40], [33, 100]],
+  shields: [[9, 0], [14.5, 100], [25, 15], [33, 0]],
+};
+
+// ?hour=3.5 pins the clock for previewing, like ?tv= does for the TV.
+const pinnedHour = parseFloat(new URLSearchParams(location.search).get('hour'));
+
+function princetonHour() {
+  if (pinnedHour >= 0 && pinnedHour < 24) return pinnedHour;
+  const parts = new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'})
+    .formatToParts(new Date());
+  const get = type => Number(parts.find(p => p.type === type).value);
+  return get('hour') + get('minute') / 60;
+}
+
+function curveAt(keys, hour) {
+  const h = hour < keys[0][0] ? hour + 24 : hour;
+  for (let i = 1; i < keys.length; i++) {
+    const [h0, v0] = keys[i - 1], [h1, v1] = keys[i];
+    if (h <= h1) {
+      const t = (h - h0) / (h1 - h0);
+      return v0 + (v1 - v0) * (1 - Math.cos(Math.PI * t)) / 2;
+    }
+  }
+  return keys[keys.length - 1][1];
+}
+
+// One inn tune per page load, so the link doesn't change under the cursor at each minute's update.
+const INN_SONGS = [
+  'https://www.youtube.com/watch?v=A5fQNoAAjSo',
+  'https://www.youtube.com/watch?v=JBOS5xJXNKE',
+  'https://www.youtube.com/watch?v=3qidueKxhug',
+  'https://www.youtube.com/watch?v=P1CsQ4s3KEg',
+];
+const innSong = INN_SONGS[Math.floor(Math.random() * INN_SONGS.length)];
+
+// One status line per stretch of the day, [start hour, quote, optional link]; the last one that has started wins.
+// A link turns its `text` (a prefix of the quote) into an anchor.
+const STATUS_QUOTES = [
+  [1, 'Resting at the inn. Progress saved.', {text: 'Resting at the inn', href: innSong}],
+  [9, 'Health full. Shields offline until coffee.'],
+  [12, 'Shields recharging. Afternoon me is on the way.'],
+  [15, 'Peak hours. Send me your weirdest Slurm error.'],
+  [18, 'Shields holding, but health has opinions.'],
+  [21, 'Low health. Running on cello and YouTube.'],
+];
+
+function statusQuote(hour) {
+  return STATUS_QUOTES.findLast(([start]) => hour >= start) || STATUS_QUOTES[STATUS_QUOTES.length - 1];
+}
+
+function renderQuote(el, [, quote, link]) {
+  if (el.dataset.quote === quote) return;
+  el.dataset.quote = quote;
+  if (!link) {
+    el.textContent = quote;
+    return;
+  }
+  const a = Object.assign(document.createElement('a'), {href: link.href, target: '_blank', rel: 'noopener', textContent: link.text});
+  el.replaceChildren(a, quote.slice(link.text.length));
+}
+
+function updateGauges() {
+  const hour = princetonHour();
+  renderQuote(document.getElementById('status-quote'), statusQuote(hour));
+  for (const [stat, keys] of Object.entries(GAUGE_CURVES)) {
+    const now = curveAt(keys, hour);
+    const slope = curveAt(keys, (hour + 0.25) % 24) - now;
+    const trend = slope > 0.3 ? 'up' : slope < -0.3 ? 'down' : '';
+    document.querySelectorAll('.gauge-bar.' + stat).forEach(bar => {
+      bar.style.setProperty('--fill', now.toFixed(1) + '%');
+      if (trend) bar.dataset.trend = trend; else delete bar.dataset.trend;
+      const num = bar.parentElement.querySelector('.gauge-num');
+      if (num) num.textContent = `${Math.round(now / 100 * GAUGE_MAX)} / ${GAUGE_MAX}`;
+      const arrow = bar.parentElement.querySelector('.gauge-trend');
+      if (arrow) arrow.textContent = {up: '▲', down: '▼'}[trend] || '';
+    });
+  }
+}
+
+updateGauges();
+setInterval(updateGauges, 60_000);
+
+// Re-clicking the chip for the section already in the URL fires no hashchange, so handle it here.
+document.querySelectorAll('.cv-chips a').forEach(a =>
+  a.addEventListener('click', () => {
+    if (a.getAttribute('href') === location.hash) openCvSection(location.hash.split('/')[1]);
+  })
+);
 
 // A different TV on each page load; ?tv=crt|gamegear pins one for previewing.
 const TV_STYLES = ['crt', 'gamegear'];
@@ -86,3 +192,85 @@ if (tv.dataset.style === 'gamegear') {
 
 window.addEventListener('hashchange', route);
 route();
+
+// Each stat row's ranks, oldest first: one lit block per entry, out of 12. `unlock` puts a ▲ on that block,
+// like ME1's ability ranks; a later ▲ with the same name plus "Advanced" is the upgraded tier.
+const TALENT_RANKS = 12;
+const TALENTS = {
+  positions: [
+    {text: 'Postdoctoral Associate, University of Miami (2015–2016)', unlock: 'Data Wrangling: terabytes of climate model output'},
+    {text: 'Application Developer, Rutgers University (2016–2017)', unlock: 'Web Development'},
+    {text: 'Application Programmer, Stowers Institute for Medical Research (2017–2020)'},
+    {text: 'Research Software Engineer, Colorado State University (2020–2022)', unlock: 'Research Software Engineering'},
+    {text: 'Business Analyst III, Colorado Department of Revenue (2022–2023)'},
+    {text: 'Research Software & Programming Analyst, Princeton University (2023–)', unlock: 'HPC Support'},
+  ],
+  teaching: [
+    {text: 'Getting Started with the Research Computing Clusters, later From Console to Clusters (Fall 2023)', unlock: 'Workshop Instruction'},
+    {text: 'Introduction to the Linux Command Line (Fall 2023)'},
+    {text: 'Options for Processing Big Data for the Social Sciences and Humanities (Fall 2023)'},
+    {text: 'Guest lecture, ORFE 498 (Fall 2023–2026)'},
+    {text: 'Parallel Python, Fall Break bootcamp (2023–2026)', unlock: 'Parallel Computing'},
+    {text: 'MPI for Python, Fall Break bootcamp (2023, 2024)'},
+    {text: 'Introduction to Version Control with Git and GitHub (2024–)'},
+    {text: 'Big Data, Easy Access (Spring 2024)'},
+    {text: 'Connecting Visual Studio Code to the Clusters (Fall 2024 – Spring 2026)'},
+    {text: 'Python Quick-Strike Learning Cohort, GradFUTURES (Fall 2024)', unlock: 'Learning Cohorts'},
+    {text: 'Good Vibrations: Vibe Coding (with LLMs) Done Right (Fall 2025)', unlock: 'LLM Workshops'},
+    {text: 'Not-So-Secret Agents: AI Agents for Slurm, File Ops, and HPC (Fall 2026)', unlock: 'Advanced LLM Workshops: AI agents'},
+  ],
+  education: [
+    {text: 'BS in Computer Science and Meteorology, University of Miami (2010)', unlock: 'Dual Class'},
+    {text: 'MS in Atmospheric Science, Rutgers University (2013)'},
+    {text: 'PhD in Atmospheric Science, Rutgers University (2015)', unlock: 'Climate Model Analysis'},
+  ],
+  publications: [
+    {text: 'Lintner et al., Journal of Geophysical Research (2012)'},
+    {text: 'Niznik & Lintner, Journal of Climate (2013)', unlock: 'First-Author Papers'},
+    {text: 'Niznik et al., Journal of Climate (2015)'},
+    {text: 'Lintner et al., Journal of Geophysical Research: Atmospheres (2016)'},
+    {text: 'Noh et al., Remote Sensing (2022)', unlock: 'Satellite Data'},
+    {text: 'Hafner et al., Netherlands eScience Center Blog (2025)', unlock: 'Writing about LLMs'},
+  ],
+  service: [
+    {text: 'Judge, Princeton Research Day (2023, 2024)'},
+    {text: 'Reviewer, PEARC papers (2024, 2025)', unlock: 'Peer Review'},
+  ],
+};
+
+for (const [id, ranks] of Object.entries(TALENTS)) {
+  const track = document.querySelector(`#cv-${id} .pips`);
+  if (!track) continue;
+  track.replaceChildren(...Array.from({length: TALENT_RANKS}, (_, i) => {
+    const block = document.createElement('span');
+    const rank = ranks[i];
+    block.className = 'block' + (rank ? ' on' : '') + (rank?.unlock ? ' unlock' : '');
+    if (rank) block.addEventListener('mouseenter', () => showRank(i + 1, rank));
+    if (rank) block.addEventListener('mouseleave', () => showTalent(track.closest('.stat').dataset.desc));
+    return block;
+  }));
+}
+
+function showRank(n, rank) {
+  const head = Object.assign(document.createElement('span'), {className: 'desc-rank', textContent: `Rank ${n}`});
+  const parts = [head, rank.text];
+  if (rank.unlock) parts.push(Object.assign(document.createElement('div'), {className: 'desc-unlock', textContent: `▲ Unlocked: ${rank.unlock}`}));
+  talentDesc.replaceChildren(...parts);
+  talentDesc.classList.remove('is-hint');
+}
+
+// The description box under the stat list shows the row being pointed at (or focused), as in ME1's squad screen.
+const talentDesc = document.getElementById('talent-desc');
+const talentHint = talentDesc.textContent;
+function showTalent(text) {
+  talentDesc.textContent = text || talentHint;
+  talentDesc.classList.toggle('is-hint', !text);
+}
+document.querySelectorAll('.stat').forEach(stat => {
+  const summary = stat.querySelector('summary');
+  summary.addEventListener('mouseenter', () => showTalent(stat.dataset.desc));
+  summary.addEventListener('focus', () => showTalent(stat.dataset.desc));
+});
+document.querySelector('#content-cv .status-window:not(.status-header)')
+  .addEventListener('mouseleave', () => showTalent(''));
+showTalent('');

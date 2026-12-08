@@ -175,33 +175,729 @@ h2 {
   font-size: 125%;
 }
 
+/* CV: a JRPG status screen. Windows, gauges, and one pip per item counted. */
+#content-cv {
+  text-align: left;
+}
+
 #content-cv h1 {
-  margin-bottom: -4px;
-}
-
-#content-cv h2 {
-  color: white;
-}
-
-.cv-email {
-  margin: 0;
-}
-
-.font-note {
-  color: var(--lightestPrOrange);
-  font-size: 75%;
+  margin-bottom: 0.25rem;
 }
 
 #content-cv p {
   color: var(--lightestPrOrange);
 }
 
-.cv-title {
+/* Panels share the Projects card look: translucent orange fill, orange border */
+.status-window {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--prOrange);
+  border-radius: 0.5rem;
+  background-color: rgba(255, 103, 31, 0.1);
+}
+
+.status-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.status-header h1 {
+  margin: 0;
+  color: white;
+}
+
+/* Dossier: key/value rows ruled like the stat rows; rows with a story expand to a blurb */
+.dossier {
+  margin-top: 0.75rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.dossier-item {
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.dossier-item:not(details),
+.dossier-item > summary {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.3rem 0.25rem;
+}
+
+.dossier-item > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.dossier-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dossier-item > summary::after {
+  content: "›";
   color: var(--lightPrOrange);
+  transition: transform 0.15s;
+}
+
+.dossier-item[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+.dossier-item > summary:hover,
+.dossier-item > summary:focus-visible {
+  background: rgba(255, 103, 31, 0.12);
+  outline: none;
+}
+
+.dossier-key {
+  color: var(--lightestPrOrange);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.85;
+}
+
+.dossier-val {
+  color: white;
+}
+
+/* The blurb opens as a small inset card under its value, easing in like a menu panel */
+#content-cv .dossier-blurb {
+  margin: 0.1rem 0 0.6rem 7.25rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(255, 103, 31, 0.35);
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  color: white;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  animation: blurb-in 0.18s ease-out;
+}
+
+#content-cv .dossier-blurb em {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--lightestPrOrange);
+}
+
+@keyframes blurb-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+.cv-email {
+  margin: 0;
+}
+
+.status-gauges {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 12rem;
+}
+
+.gauge {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.gauge-label {
+  width: 3.6rem;
+  font-size: 0.85rem;
+  color: white;
+  font-weight: bold;
+}
+
+.gauge-bar {
+  flex: 1;
+  height: 10px;
+  min-width: 8rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--fill-color) var(--fill), rgba(255, 255, 255, 0.08) var(--fill));
+}
+
+/* Trend sweep: a light band runs along the filled part, rightward while rising, leftward while draining */
+.gauge-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.gauge-bar[data-trend]::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fill);
+  background: linear-gradient(90deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%) 0 0 / 200% 100% no-repeat;
+  animation: gauge-rise 1.8s linear infinite;
+}
+
+.gauge-bar[data-trend="down"]::after {
+  animation-name: gauge-drain;
+}
+
+@keyframes gauge-rise {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+
+@keyframes gauge-drain {
+  from { background-position: -50% 0; }
+  to { background-position: 150% 0; }
+}
+
+.gauge-num {
+  min-width: 4.6rem;
+  color: white;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.gauge-trend {
+  width: 0.8rem;
+  color: var(--lightestPrOrange);
+  font-size: 0.65rem;
+}
+
+.gauge-bar.health {
+  --fill: 100%;
+  --fill-color: var(--mint);
+}
+
+.gauge-bar.shields {
+  --fill: 88%;
+  --fill-color: var(--midnightGreen);
+}
+
+/* The Skills row keeps a fixed bar; only Health and Shields run on the clock */
+.gauge-bar.skill {
+  --fill: 88%;
+  --fill-color: var(--midnightGreen);
+}
+
+.status-quote {
+  max-width: 16rem;
+  margin: 0.2rem 0 0;
+  color: var(--mint) !important;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.cv-chips {
+  margin-top: 1.5rem;
+}
+
+/* Clears the fixed navbar when a jump chip scrolls a row to the top */
+.stat {
+  scroll-margin-top: 80px;
+}
+
+.stat + .stat {
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.stat > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Rows are menu items: clicking them twice shouldn't select their text */
+.stat > summary,
+.dossier-item > summary {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.stat > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The menu cursor: ▶ on the row you're pointing at, ▼ on open rows */
+.stat > summary::before {
+  content: "▶";
+  width: 1rem;
+  color: transparent;
+  font-size: 0.8rem;
+}
+
+.stat > summary:hover::before,
+.stat > summary:focus-visible::before {
+  color: white;
+  animation: cursor-blink 0.9s steps(2) infinite;
+}
+
+.stat[open] > summary::before {
+  content: "▼";
+  color: var(--lightPrOrange);
+  animation: none;
+}
+
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+.stat-name {
+  flex: 0 0 15rem;
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* Talent track: 12 blocks, one per rank; js/index.js builds them from TALENTS, lighting one per entry */
+.pips {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+.pips .block {
+  display: grid;
+  place-items: center;
+  width: 10px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 7px;
+  line-height: 1;
+}
+
+.pips .block.on {
+  background: var(--lightPrOrange);
+  color: var(--darkGray);
+}
+
+.pips .block.unlock::before {
+  content: "▲";
+}
+
+.pips .block.on:hover {
+  outline: 1px solid white;
+  outline-offset: 1px;
+}
+
+.stat > summary .gauge-bar {
+  flex: 0 0 calc(12 * 14px);
+  min-width: 0;
+  height: 14px;
+}
+
+.glyph {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.2em;
+}
+
+.cv-chips .glyph {
+  margin-right: 0.35rem;
+}
+
+.talent-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--lightPrOrange);
+  font-size: 1.2rem;
+  transition: color 0.15s, filter 0.15s;
+}
+
+.stat > summary:hover .talent-icon,
+.stat > summary:focus-visible .talent-icon,
+.stat[open] .talent-icon {
+  border-color: var(--lightPrOrange);
+  background: rgba(255, 103, 31, 0.15);
+  color: white;
+  filter: drop-shadow(0 0 4px var(--prOrange));
+}
+
+/* ME1-style description box under the talent list; JS fills it from the row's data-desc */
+.talent-desc {
+  min-height: 3.2rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid rgba(255, 103, 31, 0.5);
+  border-radius: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.25);
+  color: white;
+  font-size: 0.95rem;
+}
+
+.talent-desc .desc-rank {
+  margin-right: 0.4rem;
+  color: var(--lightPrOrange);
+  font-weight: 600;
+}
+
+.talent-desc .desc-unlock {
+  margin-top: 0.2rem;
+  color: var(--mint);
+}
+
+.talent-desc.is-hint {
+  color: var(--lightestPrOrange);
+  font-style: italic;
+  opacity: 0.8;
+}
+
+#content-cv .talent-points {
+  margin: 0.4rem 0 0;
+  text-align: right;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.talent-points span {
+  color: white;
+  font-weight: bold;
+}
+
+#content-cv .status-title {
+  margin: 0.1rem 0 0;
+  color: var(--lightPrOrange);
+  font-size: 1.1rem;
+}
+
+.status-portrait {
+  flex: none;
+  border: 2px solid var(--prOrange);
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.status-id {
+  flex: 1;
+  min-width: 16rem;
+}
+
+.stat-count {
+  color: var(--lightestPrOrange);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-body {
+  padding: 0.25rem 0 1rem 1.75rem;
+}
+
+/* Each entry is its own small window inside the stat panel */
+.cv-entry {
+  padding: 0.9rem 1.1rem;
+  border: 2px solid rgba(255, 103, 31, 0.5);
+  border-radius: 0.5rem;
+  background-color: rgba(255, 103, 31, 0.08);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.cv-entry:hover {
+  border-color: var(--mint);
+  transform: translateY(-2px);
+}
+
+.cv-entry + .cv-entry {
+  margin-top: 0.75rem;
+}
+
+.cv-title {
+  margin: 0;
+  color: var(--lightPrOrange);
+  font-size: 1.15rem;
+}
+
+.cv-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin: 0.1rem 0 0;
+  font-size: 0.95rem;
+}
+
+.cv-dates {
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .cv-desc {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
   color: white;
+}
+
+.cv-desc li + li {
+  margin-top: 0.3rem;
+}
+
+.cv-entry .cv-desc li::marker {
+  content: "▸ ";
+  color: var(--prOrange);
+}
+
+.cv-desc li::marker {
+  content: "▪ ";
+  color: var(--prOrange);
+}
+
+/* Loan spells: a subheading, then one box per spell tinted with that group's color (--spell) */
+/* Teaching lists: the bullet links to the materials when they exist (📜 slides, 💾 code), otherwise a dimmed 🎙️ */
+.course-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.course-list li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.course-icon {
+  flex: none;
+  width: 1.5em;
+  text-align: center;
+  text-decoration: none;
+}
+
+.course-list .upcoming {
+  color: var(--mint);
+  font-style: italic;
+}
+
+.upcoming strong {
+  font-style: normal;
+}
+
+.no-slides {
+  opacity: 0.45;
+  filter: grayscale(0.6);
+}
+
+.slides-link {
+  transition: transform 0.15s;
+}
+
+.slides-link:hover {
+  transform: scale(1.25);
+}
+
+/* Out-of-date material: add data-faded="<when>" to a slides link. The scroll yellows, gets a clock badge,
+   and hovering or focusing it explains that the material is out of date. */
+.slides-link[data-faded] {
+  position: relative;
+  filter: sepia(0.9) saturate(0.7);
+  opacity: 0.75;
+}
+
+.slides-link[data-faded]::before {
+  content: "🕰️";
+  position: absolute;
+  top: -0.35em;
+  right: -0.3em;
+  font-size: 0.6em;
+}
+
+.slides-link[data-faded]::after {
+  content: "Out of date: from " attr(data-faded) ".\A The tools have changed a lot since these slides were made, so some advice may no longer apply.";
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 10;
+  width: 17rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid white;
+  border-radius: 6px;
+  background: linear-gradient(#211523, #110c12);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+  color: white;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: left;
+  white-space: pre-line;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s;
+}
+
+.slides-link[data-faded]:hover,
+.slides-link[data-faded]:focus-visible {
+  filter: none;
+  opacity: 1;
+  transform: none;
+}
+
+.slides-link[data-faded]:hover::after,
+.slides-link[data-faded]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cv-spells-head {
+  margin: 0.9rem 0 0.4rem;
+  color: var(--lightestPrOrange);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.loan-spell {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--spell) 55%, transparent);
+  border-radius: 6px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--spell) 22%, transparent), color-mix(in srgb, var(--spell) 5%, transparent));
+}
+
+.loan-spell + .loan-spell {
+  margin-top: 0.5rem;
+}
+
+.spell-icon {
+  flex: none;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.spell-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.spell-head > a {
+  color: var(--spell);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.spell-head > a:hover {
+  color: white;
+}
+
+#content-cv .spell-body {
+  margin: 0.25rem 0 0;
+  color: white;
+}
+
+.cv-pubs .cv-desc li + li {
+  margin-top: 0.6rem;
+}
+
+.cv-subhead {
+  margin: 0.75rem 0 0.25rem;
+  color: var(--mint);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.cv-subhead:first-child {
+  margin-top: 0;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.skill-tags .project-tag {
+  font-size: 0.9rem;
+}
+
+/* Skills split by era: the active loadout in the usual mint, previous loadouts a step dimmer */
+.skill-tags-past .project-tag {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.skill-tags a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+.skill-tags a:hover {
+  color: white;
+}
+
+.skill-tags + .cv-subhead {
+  margin-top: 1rem;
+}
+
+@media (max-width: 575px) {
+  .dossier-item:not(details),
+  .dossier-item > summary {
+    grid-template-columns: 5.5rem 1fr auto;
+  }
+
+  #content-cv .dossier-blurb {
+    margin-left: 0;
+  }
+
+  .stat-name {
+    flex-basis: 100%;
+  }
+
+  .stat > summary {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+  }
+
+  .stat-body {
+    padding-left: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #content-cv .dossier-blurb {
+    animation: none;
+  }
+
+  .gauge-bar[data-trend]::after {
+    animation: none;
+    display: none;
+  }
+
+  .cv-entry,
+  .cv-entry:hover {
+    transition: none;
+    transform: none;
+  }
+
+  .stat > summary:hover::before,
+  .stat > summary:focus-visible::before {
+    animation: none;
+  }
 }
 
 /* Projects */
