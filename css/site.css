@@ -979,6 +979,10 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .codex-entry p {
+    animation: none;
+  }
+
   .drone,
   .drone .drone-ring {
     animation: none;
@@ -1003,6 +1007,198 @@ h2 {
   .stat > summary:focus-visible::before {
     animation: none;
   }
+}
+
+/* Home: the two "who" lists as cards, plus the latest blog post */
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.home-cards .home-card {
+  margin-top: 0;
+  text-align: left;
+}
+
+.home-card .outside-work-header {
+  margin-top: 0;
+}
+
+.home-card .outside-work-subtitle {
+  margin-top: -1rem;
+}
+
+.home-card .mattie-who-list li {
+  padding-left: 0;
+}
+
+.home-card .mattie-who-list li + li {
+  margin-top: 0.3rem;
+}
+
+.transmission {
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.transmission p {
+  margin: 0;
+}
+
+.transmission-label {
+  color: var(--mint);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.transmission-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-top: 0.2rem !important;
+  font-size: 1.1rem;
+}
+
+.transmission-title a {
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.transmission-title a:hover {
+  color: var(--lightPrOrange);
+}
+
+.transmission-more {
+  margin-top: 0.4rem !important;
+  font-size: 0.85rem;
+}
+
+.transmission-more a {
+  color: var(--lightestPrOrange);
+}
+
+/* Sidebar: Comms and Codex panels in the same card style */
+.sidebar {
+  margin-top: 20px;
+}
+
+.sidebar .side-panel {
+  margin-top: 0;
+  padding: 1rem 1.1rem;
+}
+
+.sidebar .side-panel + .side-panel {
+  margin-top: 1rem;
+}
+
+.sidebar h2 {
+  margin: 0;
+}
+
+.side-sub {
+  margin: 0 0 0.6rem;
+  color: var(--lightestPrOrange);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.comms {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comms li + li {
+  margin-top: 0.35rem;
+}
+
+.comms a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: white;
+  text-decoration: none;
+}
+
+.comms .talent-icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  font-size: 1rem;
+}
+
+.comms a:hover .talent-icon,
+.comms a:focus-visible .talent-icon {
+  border-color: var(--lightPrOrange);
+  background: rgba(255, 103, 31, 0.15);
+  color: white;
+  filter: drop-shadow(0 0 4px var(--prOrange));
+}
+
+.comms a:hover span:last-child {
+  color: var(--lightPrOrange);
+}
+
+.codex-entry {
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.codex-entry:last-child {
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.codex-entry > summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.25rem;
+  color: white;
+  list-style: none;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.codex-entry > summary::-webkit-details-marker {
+  display: none;
+}
+
+.codex-entry > summary::after {
+  content: "›";
+  color: var(--lightPrOrange);
+  transition: transform 0.15s;
+}
+
+.codex-entry[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+.codex-entry > summary:hover,
+.codex-entry > summary:focus-visible {
+  background: rgba(255, 103, 31, 0.12);
+  outline: none;
+}
+
+.codex-entry p {
+  margin: 0 0 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgba(255, 103, 31, 0.35);
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--lightestPrOrange);
+  font-size: 0.85rem;
+  animation: blurb-in 0.18s ease-out;
+}
+
+.codex-entry p a {
+  color: white;
+  white-space: nowrap;
 }
 
 /* Projects */

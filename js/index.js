@@ -238,7 +238,7 @@ const CURSOR = [[2637, 0.03]];
 const OPEN = [[1760, 0.05], [1976, 0.08]];
 const CLOSE = [[1976, 0.05], [1760, 0.08]];
 
-document.querySelectorAll('.stat, details.dossier-item').forEach(stat => {
+document.querySelectorAll('.stat, details.dossier-item, details.codex-entry').forEach(stat => {
   const summary = stat.querySelector('summary');
   summary.addEventListener('mouseenter', () => beep(CURSOR));
   summary.addEventListener('focus', () => beep(CURSOR));
