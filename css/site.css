@@ -1356,6 +1356,32 @@ h2 {
   white-space: nowrap;
 }
 
+/* Footer: the Mattie & Claude credit shared with the other sites, plus the Mass Effect note */
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 103, 31, 0.35);
+  color: var(--lightestPrOrange);
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.site-footer .credits strong {
+  color: white;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+.site-footer .me-note {
+  margin: 0.6rem 0 0;
+  opacity: 0.75;
+}
+
 /* Projects */
 .project-filters {
   display: flex;
