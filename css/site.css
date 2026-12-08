@@ -819,6 +819,30 @@ h2 {
   outline: none;
 }
 
+/* The drone speaks like a VI readout: monospace, a mint prompt, a blinking block cursor */
+.drone-text {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: #FFE3D3;
+}
+
+.drone-text::before {
+  content: "> ";
+  color: var(--mint);
+}
+
+.drone-text::after {
+  content: "▋";
+  margin-left: 1px;
+  color: var(--lightPrOrange);
+  animation: drone-cursor 1s steps(1) infinite;
+}
+
+@keyframes drone-cursor {
+  50% { opacity: 0; }
+}
+
 .drone-says.is-on {
   opacity: 1;
   visibility: visible;
@@ -1122,6 +1146,10 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .drone-text::after {
+    animation: none;
+  }
+
   .codex-entry p {
     animation: none;
   }

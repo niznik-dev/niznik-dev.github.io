@@ -357,10 +357,10 @@ const DRONE_TIPS = {
     'Login nodes are for editing, not training.',
   ],
   site: [
-    'The CV tab has sound. You’ve been warned.',
+    'Menus here beep. The speaker up top mutes them.',
     'Health and Shields on the CV run on Princeton time.',
     'Some blocks on the CV have triangles. Point at them.',
-    'Reload Projects and the TV might change.',
+    'Pick a category on Projects. Reload, and the TV might change.',
     'My twin on the CV tab answers Slurm questions.',
   ],
 };
@@ -402,6 +402,8 @@ document.querySelectorAll('.drone').forEach((drone, n) => {
   });
   const says = drone.parentElement.querySelector('.drone-says');
   const text = says.querySelector('.drone-text');
+  const sr = says.querySelector('.drone-sr');
+  let typing = null;
   const tips = DRONE_TIPS[drone.dataset.tips] || DRONE_TIPS.site;
   let next = Math.floor(Math.random() * tips.length);
   let timer = null;
@@ -410,7 +412,20 @@ document.querySelectorAll('.drone').forEach((drone, n) => {
     says.classList.remove('is-on');
   };
   drone.addEventListener('click', () => {
-    text.textContent = tips[next];
+    // Typed out like a VI readout; screen readers get the whole sentence at once.
+    const tip = tips[next];
+    sr.textContent = tip;
+    clearInterval(typing);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      text.textContent = tip;
+    } else {
+      let i = 0;
+      text.textContent = '';
+      typing = setInterval(() => {
+        text.textContent = tip.slice(0, ++i);
+        if (i >= tip.length) clearInterval(typing);
+      }, 18);
+    }
     next = (next + 1) % tips.length;
     says.classList.add('is-on');
     beep([[2349, 0.04], [2637, 0.04], [2349, 0.06]]);
