@@ -53,11 +53,11 @@ function renderProjects(filter) {
         ? `<img src="${p.image}" alt="" class="project-icon" width="64" height="64">`
         : `<span class="project-icon" aria-hidden="true">${p.icon}</span>`;
       const tags = p.cats.map(id => `<a class="project-tag" href="#projects/${id}">${byId[id].emoji} ${byId[id].label}</a>`).join('');
-      const live = p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="card-link">Live ↗</a>` : '';
+      const live = p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="card-link action-link">Live ↗</a>` : '';
       return `<article class="project-card">
         <div class="project-head">${art}<div><h3 class="card-title">${p.name}</h3><div class="project-tags">${tags}</div></div></div>
         <p class="card-description">${p.description}</p>
-        <div class="project-links">${live}<a href="${p.repo}" target="_blank" rel="noopener" class="card-link">GitHub →</a></div>
+        <div class="project-links">${live}<a href="${p.repo}" target="_blank" rel="noopener" class="card-link action-link">GitHub →</a></div>
       </article>`;
     }).join('');
 }
@@ -69,6 +69,10 @@ function route() {
   sections.forEach(s =>
     document.getElementById('content-' + s).classList.toggle('d-none', s !== target)
   );
+  document.querySelectorAll('.navbar .nav-link').forEach(link => {
+    if (link.getAttribute('href') === '#' + target) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
   if (target === 'projects') renderProjects(sub); else stopSnow();
   if (target === 'cv' && sub) openCvSection(sub);
 }
