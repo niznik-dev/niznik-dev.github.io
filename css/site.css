@@ -178,6 +178,17 @@ h2 {
   text-align: left;
 }
 
+/* The smirk is a quiet link to Mattie at home: no underline, grows on hover like the other emoji links */
+a.smirk-emoji {
+  display: inline-block;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+a.smirk-emoji:hover {
+  transform: scale(1.3);
+}
+
 .smirk-emoji {
   font-size: 0.65rem;
   font-style: normal;
